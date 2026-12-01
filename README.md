@@ -1,6 +1,6 @@
 # Admin Toolbox for Business Central OnPrem
 
-The Admin Toolbox is an extension for Microsoft Dynamics 365 Business Central OnPrem. It provides administrators and consultants with tools for bulk data deletion, record editing, table backup and restore, audit logging and license administration.
+The Admin Toolbox is an extension for Microsoft Dynamics 365 Business Central OnPrem. It provides administrators and consultants with tools for bulk data deletion, record anonymization, record editing, table backup and restore, audit logging and license administration.
 
 The extension combines several community tools in one app and adds a backup system, an audit log and a dashboard around them. See [CHANGELOG.md](CHANGELOG.md) for the release history.
 
@@ -14,18 +14,19 @@ The extension combines several community tools in one app and adds a backup syst
 6. [Dashboard](#dashboard)
 7. [Setup](#setup)
 8. [Record deletion](#record-deletion)
-9. [Table Editor](#table-editor)
-10. [Table backups](#table-backups)
-11. [Audit log](#audit-log)
-12. [Information tables](#information-tables)
-13. [License management](#license-management)
-14. [Publishing apps](#publishing-apps)
-15. [Permissions and security](#permissions-and-security)
-16. [Languages](#languages)
-17. [Development and testing](#development-and-testing)
-18. [Contributing](#contributing)
-19. [Credits](#credits)
-20. [License](#license)
+9. [Record anonymization](#record-anonymization)
+10. [Table Editor](#table-editor)
+11. [Table backups](#table-backups)
+12. [Audit log](#audit-log)
+13. [Information tables](#information-tables)
+14. [License management](#license-management)
+15. [Publishing apps](#publishing-apps)
+16. [Permissions and security](#permissions-and-security)
+17. [Languages](#languages)
+18. [Development and testing](#development-and-testing)
+19. [Contributing](#contributing)
+20. [Credits](#credits)
+21. [License](#license)
 
 ## Features
 
@@ -33,6 +34,7 @@ The extension combines several community tools in one app and adds a backup syst
 |---|---|---|
 | Record deletion | Delete the records of many tables at once, with suggestions for transactional tables | [Record Deletion Tool](https://navinsights.net/2020/04/02/record-deletion-tool/) by Waldemar Brakowski, based on the NAV tool by Olof Simren |
 | Table relation check | Find records that refer to related records that do not exist | Record Deletion Tool |
+| Record anonymization | Replace names, addresses, e-mail addresses, phone numbers and bank data in a test database with consistent anonymous values | Record Deletion Tool |
 | Table Editor | Modify, rename, create or delete records in any table | Yuri Mishin |
 | Table backups | Create, export, import and restore table backups in JSON format | Waldemar Brakowski |
 | Audit log | Log of all operations with field level change history | Waldemar Brakowski |
@@ -216,6 +218,35 @@ Select the number to open the errors of a table. Each error names the record, th
 ![Relation errors](images/relation-errors.png)
 
 The check is a helpful indicator, not a complete integrity check. On large databases it can take some time.
+
+## Record anonymization
+
+The anonymization replaces personal data in a test database that was restored from production: names, addresses, e-mail addresses, phone numbers and bank data. Open the page **Record Anonymization Fields** with **Anonymize Records** in the ribbon group Anonymization.
+
+### Procedure
+
+1. **Suggest Fields** adds the name, address, contact, e-mail, phone and bank fields of customers, vendors, contacts, employees, customer and vendor bank accounts, ship-to and order addresses and of open, archived and posted sales and purchase documents, and flags them. Add further fields, change the method or clear the **Anonymize** flag as needed.
+2. **Anonymize Records** replaces the values of all flagged fields in all records of their tables, after a confirmation. The run is committed per table, so an error in a later table keeps the tables that are already done.
+3. The audit log shows one **Bulk Modify** entry per table with the number of changed records (function `Admin Toolbox - Anonymize Records`).
+
+### Methods
+
+| Method | Result | Example |
+|---|---|---|
+| Replacement Text | `ANON-` followed by characters of a hash, cut to the field length | `Adatum Corporation` becomes `ANON-7F3A91C2D4E5B6A7` |
+| Blank | The field is cleared | Post codes, cities, home pages |
+| E-Mail | Hash followed by `@example.com`, a domain reserved for examples | `john@contoso.com` becomes `7f3a91c2d4e5b6a7@example.com` |
+| Digits | Digits of the same length as the original | `+49 30 1234567` becomes `48215093672841` |
+
+Within one run the same original value always gets the same replacement, in every table: the customer, the contact and all posted invoices of "Adatum Corporation" show the same `ANON-...` text afterwards. The replacement is a hash over a secret value that exists only for the duration of the run, so nobody can recompute the original. A second run produces different replacements. Blank values stay blank.
+
+### Rules and limits
+
+- Only Text and Code fields are allowed, no FlowFields, no obsolete fields, no fields of the primary key. Code fields with a table relation (for example Post Code) can only be blanked, because a replacement would point to a non-existing related record.
+- The tables of the Admin Toolbox and the system tables cannot be anonymized.
+- No backup is created before the run, because it would contain the original data. If backups of an affected table exist, the app asks for confirmation; those backups still hold the original values.
+- Table triggers do not run. If the change log is active for an affected table, the original values are recorded in the Change Log Entry table; the app reminds you after the run to delete that table with the record deletion.
+- The run cannot be undone. Use it in test databases only.
 
 ## Table Editor
 

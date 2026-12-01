@@ -220,7 +220,8 @@ codeunit 51000 "Admin Tool Mgt."
         RecordRef.Close();
     end;
 
-    local procedure IsNormalTable(TableID: Integer): Boolean
+    // internal (not local) so the anonymization applies the same table type rule
+    internal procedure IsNormalTable(TableID: Integer): Boolean
     var
         TableMetadata: Record "Table Metadata";
     begin
@@ -440,7 +441,7 @@ codeunit 51000 "Admin Tool Mgt."
         exit(2000000000);
     end;
 
-    // Tables of the Admin Toolbox itself (audit log, backups, deletion list) and the system tables are never deleted.
+    // Tables of the Admin Toolbox itself (audit log, backups, deletion list, anonymization fields) and the system tables are never deleted or anonymized.
     internal procedure IsTableProtected(TableID: Integer): Boolean
     begin
         if TableID >= SystemTableIdStart() then
@@ -448,7 +449,7 @@ codeunit 51000 "Admin Tool Mgt."
 
         exit(TableID in [
             Database::"Admin Toolbox Setup", Database::"Audit Log Entry", Database::"Field Change History",
-            Database::"Record Deletion", Database::"Record Deletion Rel. Error", Database::"Table Backup"]);
+            Database::"Record Anonymization Field", Database::"Record Deletion", Database::"Record Deletion Rel. Error", Database::"Table Backup"]);
     end;
 
     local procedure CheckTablesAreDeletable(var RecordDeletion: Record "Record Deletion")
