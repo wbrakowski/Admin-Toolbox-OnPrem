@@ -6,6 +6,12 @@
 
 **Critical**: This app handles destructive operations (delete/modify records). All changes must maintain safety features: automatic backups, audit logging, and user confirmations.
 
+## After Every Change: Sibling Tool, Repository List, Blog
+This app has a Cloud sibling with the same core features: **Record-Deletion-Tool** (`C:\Users\walde\Documents\AL\Github\Record-Deletion-Tool`, codeunits `Record Deletion Mgt.`, `Table Backup Mgt.`, `Record Anonymization Mgt.`). After finishing any change here, always ask the user:
+1. Should the same change go into Record-Deletion-Tool as well? (And the other way round when working there.)
+2. If it is a significant new feature: update the tool's description in **Most-Useful-BC-Repositories** (`C:\Users\walde\Documents\AL\Github\Most-Useful-BC-Repositories\README.md`, section "Admin Toolbox OnPrem").
+3. If it is a significant new feature: offer a blog post on the GitHub Pages blog (`C:\Users\walde\Documents\navinsights`, Hugo, `content/posts/<slug>.html`, deploys on push to `main`). Match the existing writing style: English, first person, short paragraphs, practical, HTML body in the WordPress block style of the existing posts (see `al-reports-dont-have-to-be-painful-10-tips-tricks-that-save-time-and-sanity.html`). Always let the user approve the draft before pushing.
+
 ## Repository Layout
 
 - **`app/`**: the main app (`app/app.json`, `app/src/...`, `app/Translations/`, `app/.netpackages/`), ID range 51000-51099. All objects use `namespace AdminToolbox;` with explicit `using` statements (without a namespace the fallback to Base App objects is gone), including `app/src/dotnet.al`. `internalsVisibleTo` lists the test app.
@@ -22,6 +28,7 @@
 - **AuditLogMgt (51004)**: Comprehensive audit trail with field-level change tracking
 - **TableBackupMgt (51003)**: Multi-strategy backup system (JSON Export, Snapshot, Full Backup)
 - **TableEditorMgt (51005)**: Logic of the Table Editor page (count, modify, rename, delete, create) incl. SUPER check, audit log and optional backup before deletion; the page only calls it
+- **RecordAnonymizationMgt (51006)**: Record anonymization, ported from the Record-Deletion-Tool (manual run only; the SaaS environment-copy subscriber of the sibling has no equivalent OnPrem). Table 51005 `Record Anonymization Field` (Table ID, Field No., Method, Anonymize) with validation in `OnValidate` (`CheckTableAllowed`/`CheckFieldAllowed`); page 51010 `Record Anonymization Fields` (SUPER check in `OnOpenPage`). Field rules in `GetFieldRejectionReason`: Text/Code only, Class Normal, not obsolete, not `IsPartOfPrimaryKey`, Code field with `RelationTableNo <> 0` only with method Blank. Replacement = SHA-256 (`Cryptography Management.GenerateHash`) over a per-run salt plus the upper-cased original: equal values get the same replacement within a run, different ones across runs; methods Replacement Text (`ANON-` + up to 16 hash chars), E-Mail (hash + `@example.com`), Digits (same length), Blank; blank stays blank. `PerformAnonymization(var RecordAnonymizationField, CommitPerTable)` follows `PerformDeletion`: it sets `Anonymize = true` itself and only touches the rows of the passed (filtered) record, writes one `Bulk Modify` audit entry per table (`Triggered By` = `Admin Toolbox - Anonymize Records`, affected = changed records) and commits per table when asked. `AnonymizeRecords()` is the confirm-gated UI entry (confirm, `ConfirmExistingBackups`, run, `WarnAboutChangeLogEntries`). `SuggestFields()` = 10 area helpers through `SuggestField` (skips missing/rejected fields, downgrades Code+relation to Blank, keeps the method of an existing row). The codeunit lists the suggested tables with `rm` in `Permissions`. `AdminToolMgt.IsNormalTable` is `internal` for it.
 - **PowershellMgt (51001)**: DotNet interop for license import using PowerShell Runner
 - **EventSubscribers (51002)**: Developer license warnings on company open
 
@@ -140,7 +147,7 @@ end;
 ## Permission & Security
 
 - **SUPER permission required**: All pages check for SUPER permissions; `Table Editor Mgt.` provides `CheckSuperPermission`, called when the Table Editor page opens
-- **Protected tables**: `AdminToolMgt.IsTableProtected` blocks deletion of the tables of the Admin Toolbox itself and of system tables, in the record deletion tool and in the Table Editor. Backups are committed (`Commit()`) before records are deleted. There is no extra production guard because the app is OnPrem only.
+- **Protected tables**: `AdminToolMgt.IsTableProtected` blocks deletion and anonymization of the tables of the Admin Toolbox itself (incl. `Record Anonymization Field`) and of system tables, in the record deletion tool, the anonymization and the Table Editor. Backups are committed (`Commit()`) before records are deleted. There is no extra production guard because the app is OnPrem only.
 - The table `Audit Log Entry` is limited to read access in `InherentPermissions`.
 - Retention: `Audit Log Retention Days` and `Backup Retention Days` of the setup are read through the accessors of `Admin Toolbox Setup`; the field `Compression Enabled` is obsolete (pending) and unused.
 - **TableData permissions**: AdminToolMgt declares explicit IMD permissions for common BC tables
@@ -228,12 +235,14 @@ Pattern: Use fact boxes and cues to surface critical information without drillin
 - `app/src/codeunit/TableBackupMgt.Codeunit.al` - Backup strategy implementation
 - `app/src/page/AdminToolbox.Page.al` - Main UI entry point with guided tour
 - `app/src/codeunit/TableEditorMgt.Codeunit.al` - Logic behind the Table Editor (audit, backup, protected tables)
+- `app/src/codeunit/RecordAnonymizationMgt.Codeunit.al` - Record anonymization (field rules, hash-based replacement, run, field suggestions)
+- `app/src/table/RecordAnonymizationField.Table.al` / `app/src/page/RecordAnonymizationFields.Page.al` - field list of the anonymization and its actions
 - `app/src/page/TableEditor.Page.al` - Table Editor UI, delegates to `Table Editor Mgt.`
 - `app/src/table/AdminToolboxSetup.Table.al` - Configuration singleton pattern
 - `app/src/dotnet.al` - DotNet assembly declarations with OnPrem conditionals
 - `app/app.json` - Platform 29.0, runtime 18.0, target OnPrem, `internalsVisibleTo` the test app
 - `test/src/codeunit/AdminTool*Test.Codeunit.al` - the automated tests (see below)
-- `test/src/table/AdminToolTestBuffer.Table.al` - dummy table used by the tests (all field types)
+- `test/src/table/AdminToolTestBuffer.Table.al` - dummy table used by the tests (all field types, plus `E-Mail`, `Phone No.` and `Short Code` for the anonymization methods)
 
 ## Automated Testing (AL Test Toolkit)
 
@@ -248,8 +257,9 @@ Tests live in the separate app under `test/` (IDs 51100-51149, target OnPrem, de
 | 51104 `Admin Tool Backup Commit Test` | the two tests that need a `Commit()` (kept in a codeunit of their own) |
 | 51105 `Admin Tool Table Editor Test` | `Table Editor Mgt.`: count, modify (incl. validate), rename, delete with and without backup, create, protected tables (delete, modify, rename, create), confirm before deletion, SUPER check |
 | 51106 `Admin Tool Setup Test` | setup accessors and their defaults |
+| 51107 `Admin Tool Anonymization Test` | replacement rules (same original = same replacement, different across runs, field length, blank stays blank, E-Mail/Digits/Blank), field validation (primary key, Code field with relation only Blank, protected table, protected table flagged without validation), audit log entry per table, `SuggestField`, protection of the field table. Tests pass a record filtered to `Admin Tool Test Buffer` into `PerformAnonymization` (`FilterToTestBuffer`), like `FlagOnlyTestBufferForDeletion` |
 
-Test objects use `namespace AdminToolbox.Test;` plus `using AdminToolbox;`. The last verified run: 97 tests, all green.
+Test objects use `namespace AdminToolbox.Test;` plus `using AdminToolbox;`. The last verified run: 97 tests, all green (plus 14 anonymization tests, green in the container `betzold29`).
 
 ### Test conventions
 - **`internal` test hooks**: public entry points hidden behind a dialog (`StrMenu`, confirm) are not called by tests. The core procedure is `internal` instead, with `internalsVisibleTo` in `app/app.json`: `TableBackupMgt.RestoreFromJSON`, `AdminToolMgt.CheckTableRelationsForTable`, `AdminToolMgt.PerformDeletion`, `AdminToolMgt.CreateBackupsBeforeDeletion`. Add a one-line comment why a procedure is `internal`.
