@@ -452,6 +452,21 @@ page 51001 "Admin Toolbox"
                     end;
                 }
             }
+            group(Anonymization)
+            {
+                Caption = 'Anonymization';
+                Image = Lock;
+
+                action(AnonymizeRecords)
+                {
+                    AboutText = 'Replace names, addresses, e-mail addresses, phone numbers and bank data in a test database with anonymous values. The same original value always gets the same replacement within one run.';
+                    AboutTitle = 'Anonymize Records';
+                    Caption = 'Anonymize Records';
+                    Image = Lock;
+                    RunObject = page "Record Anonymization Fields";
+                    ToolTip = 'Opens the list of fields to anonymize, where you can also start the anonymization run.';
+                }
+            }
             group(BackupRestore)
             {
                 Caption = 'Backup & Restore';
@@ -561,6 +576,14 @@ page 51001 "Admin Toolbox"
                 {
                 }
                 actionref(ClearRecords_Promoted; ClearRecords)
+                {
+                }
+            }
+            group(Category_Anonymization)
+            {
+                Caption = 'Anonymization';
+
+                actionref(AnonymizeRecords_Promoted; AnonymizeRecords)
                 {
                 }
             }

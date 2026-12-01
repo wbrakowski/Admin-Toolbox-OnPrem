@@ -118,6 +118,21 @@ table 51100 "Admin Tool Test Buffer"
             Caption = 'Closing Date Value';
             ToolTip = 'Specifies a closing date value used for round-trip testing.';
         }
+        field(21; "E-Mail"; Text[80])
+        {
+            Caption = 'E-Mail';
+            ToolTip = 'Specifies an e-mail address, used to test the E-Mail anonymization method.';
+        }
+        field(22; "Phone No."; Text[30])
+        {
+            Caption = 'Phone No.';
+            ToolTip = 'Specifies a phone number, used to test the Digits anonymization method.';
+        }
+        field(23; "Short Code"; Code[10])
+        {
+            Caption = 'Short Code';
+            ToolTip = 'Specifies a short code, used to test that a replacement never exceeds the field length.';
+        }
     }
 
     keys

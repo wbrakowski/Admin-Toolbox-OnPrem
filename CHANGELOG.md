@@ -2,6 +2,17 @@
 
 All notable changes to the Admin Toolbox are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Added
+
+- Record anonymization for test databases: the page **Record Anonymization Fields** (ribbon group Anonymization) lists the fields whose values are replaced. **Suggest Fields** flags the name, address, contact, e-mail, phone and bank fields of customers, vendors, contacts, employees, customer and vendor bank accounts, ship-to and order addresses and of open, archived and posted sales and purchase documents. **Anonymize Records** replaces the values with the methods Replacement Text (`ANON-` plus a hash), Blank, E-Mail (hash plus `@example.com`) or Digits (same length). Within one run the same original value gets the same replacement in every table, so a customer name stays consistent across posted documents; the replacement is derived from a secret value per run and cannot be traced back. Only Text and Code fields outside the primary key are allowed, Code fields with a table relation can only be blanked. Every table is written to the audit log as Bulk Modify, committed per table. Before the run the app warns about existing backups of the affected tables, after the run about change log entries that still hold the original values.
+- Test codeunit `Admin Tool Anonymization Test` (object ID 51107).
+
+### Changed
+
+- The protected tables of the Admin Toolbox include the new table `Record Anonymization Field`.
+
 ## [29.0.0.0] - 2026-11-26
 
 Release for Business Central 29 (platform 29.0, runtime 18.0).

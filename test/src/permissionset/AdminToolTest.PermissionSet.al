@@ -12,6 +12,7 @@ permissionset 51100 "Admin Tool Test"
         tabledata "Admin Tool Test Buffer" = RIMD,
         table "Admin Tool Test PK Target" = X,
         tabledata "Admin Tool Test PK Target" = RIMD,
+        codeunit "Admin Tool Anonymization Test" = X,
         codeunit "Admin Tool Audit Log Test" = X,
         codeunit "Admin Tool Backup Commit Test" = X,
         codeunit "Admin Tool Backup Test" = X,
