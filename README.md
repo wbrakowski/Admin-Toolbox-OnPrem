@@ -223,10 +223,18 @@ The check is a helpful indicator, not a complete integrity check. On large datab
 
 The anonymization replaces personal data in a test database that was restored from production: names, addresses, e-mail addresses, phone numbers and bank data. Open the page **Record Anonymization Fields** with **Anonymize Records** in the ribbon group Anonymization.
 
+![Anonymization group in the ribbon](images/toolbox-ribbon-anonymization.png)
+
 ### Procedure
 
 1. **Suggest Fields** adds the name, address, contact, e-mail, phone and bank fields of customers, vendors, contacts, employees, customer and vendor bank accounts, ship-to and order addresses and of open, archived and posted sales and purchase documents, and flags them. Add further fields, change the method or clear the **Anonymize** flag as needed.
+
+   ![Record Anonymization Fields after Suggest Fields](images/anonymization-fields.png)
+
 2. **Anonymize Records** replaces the values of all flagged fields in all records of their tables, after a confirmation. The run is committed per table, so an error in a later table keeps the tables that are already done.
+
+   ![Anonymization actions](images/anonymization-actions.png)
+
 3. The audit log shows one **Bulk Modify** entry per table with the number of changed records (function `Admin Toolbox - Anonymize Records`).
 
 ### Methods
