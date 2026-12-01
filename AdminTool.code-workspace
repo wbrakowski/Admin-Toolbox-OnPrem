@@ -44,7 +44,8 @@
             "**/.snapshots": true,
             "**/*.app": true,
             "**/*.g.xlf": true
-        }
+        },
+        "powershell.cwd": "Repository (docs and config)"
     },
     "extensions": {
         "recommendations": [

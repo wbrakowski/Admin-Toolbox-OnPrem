@@ -378,6 +378,71 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Field Change History - Field User ID - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 2366184949 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Record Anonymization Field</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Record Anonymization Field - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2366184949 - Field 1429622920 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the field is included in the next anonymization run.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Record Anonymization Field - Field Anonymize - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2366184949 - Field 1429622920 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Anonymize</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Record Anonymization Field - Field Anonymize - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2366184949 - Field 3070320983 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the name of the field whose value is replaced.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Record Anonymization Field - Field Field Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2366184949 - Field 3070320983 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Field Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Record Anonymization Field - Field Field Name - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2366184949 - Field 3531868071 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the number of the field whose value is replaced. Only Text and Code fields outside the primary key are allowed.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Record Anonymization Field - Field Field No. - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2366184949 - Field 3531868071 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Field No.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Record Anonymization Field - Field Field No. - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2366184949 - Field 4132733409 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies how the value is replaced: by a replacement text, by a blank value, by an e-mail address at example.com or by digits of the same length.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Record Anonymization Field - Field Method - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2366184949 - Field 4132733409 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Method</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Record Anonymization Field - Field Method - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2366184949 - Field 3135334477 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the ID of the table that contains the field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Record Anonymization Field - Field Table ID - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2366184949 - Field 3135334477 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Table ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Record Anonymization Field - Field Table ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 2366184949 - Field 3808951907 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the name of the table that contains the field.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Record Anonymization Field - Field Table Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 2366184949 - Field 3808951907 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Table Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Record Anonymization Field - Field Table Name - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 3025933651 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Record Deletion</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -943,6 +1008,96 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Powershell Mgt. - Method ImportLicense - NamedType SelectFileTxt</note>
         </trans-unit>
+        <trans-unit id="Codeunit 41486611 - Method 1990780110 - NamedType 2238464984" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Anonymize the flagged fields in %1 table(s)?\\The original values are overwritten and cannot be restored.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = number of tables</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Record Anonymization Mgt. - Method AnonymizeRecords - NamedType AnonymizeRecordsQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 41486611 - Method 1990780110 - NamedType 3093543769" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No field is flagged for anonymization. Select the field %1 for the fields whose values you want to replace, and then run this action again.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = FieldCaption of Anonymize</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Record Anonymization Mgt. - Method AnonymizeRecords - NamedType NoFieldsFlaggedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 41486611 - Method 1990780110 - NamedType 2537747969" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Records in %1 table(s) were anonymized.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = number of tables</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Record Anonymization Mgt. - Method AnonymizeRecords - NamedType RecordsAnonymizedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 41486611 - Method 3696151270 - NamedType 1561339592" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Anonymized %1 field(s) in table %2</source>
+          <note from="Developer" annotates="general" priority="2">%1 = number of fields, %2 = Table ID</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Record Anonymization Mgt. - Method AnonymizeTable - NamedType AnonymizedRecordsLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 41486611 - Method 2920405936 - NamedType 1037243000" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Field %1 does not exist in table %2.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Field No., %2 = Table ID</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Record Anonymization Mgt. - Method CheckFieldAllowed - NamedType FieldNotFoundErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 41486611 - Method 2920405936 - NamedType 3628882766" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Field %1 of table %2 cannot be anonymized: %3</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Field Caption, %2 = Table Name, %3 = reason</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Record Anonymization Mgt. - Method CheckFieldAllowed - NamedType FieldNotAllowedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 41486611 - Method 1202140396 - NamedType 4141105003" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Table %1 %2 belongs to the Admin Toolbox or to the system and cannot be anonymized.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Table ID, %2 = Table Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Record Anonymization Mgt. - Method CheckTableAllowed - NamedType ProtectedTableErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 41486611 - Method 1202140396 - NamedType 2877128895" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Table %1 %2 cannot be anonymized because it is not a normal table.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Table ID, %2 = Table Caption</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Record Anonymization Mgt. - Method CheckTableAllowed - NamedType NotNormalTableErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 41486611 - Method 1135784737 - NamedType 1551457138" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The field %1 was cleared for all fields.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = FieldCaption of Anonymize</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Record Anonymization Mgt. - Method ClearFieldsToAnonymize - NamedType FlagsClearedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 41486611 - Method 3829290360 - NamedType 1830527516" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Backups with the original data exist for the following table(s):\\%1\\The anonymization does not change these backups, so the original values remain readable there.\\Do you want to continue?</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Comma-separated list of tables</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Record Anonymization Mgt. - Method ConfirmExistingBackups - NamedType BackupsExistQst</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 41486611 - Method 864757273 - NamedType 2505506156" size-unit="char" translate="yes" xml:space="preserve">
+          <source>only fields of type Text or Code can be anonymized.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Record Anonymization Mgt. - Method GetFieldRejectionReason - NamedType NotTextOrCodeTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 41486611 - Method 864757273 - NamedType 3566469864" size-unit="char" translate="yes" xml:space="preserve">
+          <source>only normal fields can be anonymized, no FlowFields or FlowFilters.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Record Anonymization Mgt. - Method GetFieldRejectionReason - NamedType NotNormalFieldTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 41486611 - Method 864757273 - NamedType 3451904933" size-unit="char" translate="yes" xml:space="preserve">
+          <source>the field is obsolete.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Record Anonymization Mgt. - Method GetFieldRejectionReason - NamedType ObsoleteFieldTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 41486611 - Method 864757273 - NamedType 728038291" size-unit="char" translate="yes" xml:space="preserve">
+          <source>the field is part of the primary key.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Record Anonymization Mgt. - Method GetFieldRejectionReason - NamedType PrimaryKeyFieldTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 41486611 - Method 864757273 - NamedType 3755024552" size-unit="char" translate="yes" xml:space="preserve">
+          <source>a Code field with a table relation can only be blanked. Use the method Blank.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Record Anonymization Mgt. - Method GetFieldRejectionReason - NamedType RelationFieldTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 41486611 - Method 372958983 - NamedType 3834714129" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Anonymizing records...\Table ID: #1#######\Records: #2##########</source>
+          <note from="Developer" annotates="general" priority="2">#1 = Table ID, #2 = number of processed records</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Record Anonymization Mgt. - Method PerformAnonymization - NamedType AnonymizingRecordsTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 41486611 - Method 1961721967 - NamedType 1019409788" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 fields to anonymize were suggested.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = number of suggested fields</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Record Anonymization Mgt. - Method SuggestFields - NamedType FieldsWereSuggestedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 41486611 - Method 603289161 - NamedType 1666633354" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The change log recorded the anonymized changes, so the original values are still stored in the Change Log Entry table.\\Delete that table with the record deletion if the change log is not needed in this database.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Record Anonymization Mgt. - Method WarnAboutChangeLogEntries - NamedType ChangeLogHoldsOriginalValuesMsg</note>
+        </trans-unit>
         <trans-unit id="Codeunit 555356780 - NamedType 153647245" size-unit="char" translate="yes" xml:space="preserve">
           <source>%1 records have been restored to table %2.</source>
           <note from="Developer" annotates="general" priority="2">%1 = No. of Records, %2 = Table Name</note>
@@ -1458,6 +1613,31 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action Setup - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3768843830 - Action 1147480664 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Anonymization</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action Anonymization - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3768843830 - Action 1990780110 - Property 1064389655" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Anonymize Records</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action AnonymizeRecords - Property AboutTitle</note>
+        </trans-unit>
+        <trans-unit id="Page 3768843830 - Action 1990780110 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Opens the list of fields to anonymize, where you can also start the anonymization run.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action AnonymizeRecords - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3768843830 - Action 1990780110 - Property 247559172" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Replace names, addresses, e-mail addresses, phone numbers and bank data in a test database with anonymous values. The same original value always gets the same replacement within one run.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action AnonymizeRecords - Property AboutText</note>
+        </trans-unit>
+        <trans-unit id="Page 3768843830 - Action 1990780110 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Anonymize Records</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action AnonymizeRecords - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3768843830 - Action 637556038 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>App Management</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -1687,6 +1867,11 @@
           <source>View Records</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action ViewRecords - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3768843830 - Action 1645070397 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Anonymization</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action Category_Anonymization - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3768843830 - Action 943044191 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Apps</source>
@@ -2363,6 +2548,61 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Objects in License - View UsedObjects - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 702053772 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Record Anonymization Fields</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Record Anonymization Fields - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 702053772 - Action 1990780110 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Replaces the values of all flagged fields in all records of their tables. The original values cannot be restored.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Record Anonymization Fields - Action AnonymizeRecords - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 702053772 - Action 1990780110 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Anonymize Records</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Record Anonymization Fields - Action AnonymizeRecords - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 702053772 - Action 1206637924 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Clears the Anonymize flag on all fields.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Record Anonymization Fields - Action ClearFields - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 702053772 - Action 1206637924 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Clear Anonymize Flags</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Record Anonymization Fields - Action ClearFields - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 702053772 - Action 1961721967 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Adds the name, address, contact, e-mail, phone and bank fields of customers, vendors, contacts, employees, bank accounts, addresses and sales and purchase documents and flags them for anonymization.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Record Anonymization Fields - Action SuggestFields - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 702053772 - Action 1961721967 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Suggest Fields</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Record Anonymization Fields - Action SuggestFields - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 702053772 - Action 2559846888 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Opens the audit log where every anonymization run is recorded per table.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Record Anonymization Fields - Action ViewAuditLog - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 702053772 - Action 2559846888 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>View Audit Log</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Record Anonymization Fields - Action ViewAuditLog - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 702053772 - Action 1645070397 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Anonymization</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Record Anonymization Fields - Action Category_Anonymization - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 702053772 - Action 1541269098 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Fields</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Record Anonymization Fields - Action Category_Fields - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 3025933651 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Tables</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -2992,6 +3232,26 @@
           <source>Objects ID (Number) Filter</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Report Export Unlicensed Objects - Control ObjIDFilter - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1516942725 - EnumValue 3098773014 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Blank</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Anonymization Method - EnumValue Blank - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1516942725 - EnumValue 1455825752 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Digits</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Anonymization Method - EnumValue Digits - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1516942725 - EnumValue 1541011875 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>E-Mail</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Anonymization Method - EnumValue E-Mail - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 1516942725 - EnumValue 373600069 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Replacement Text</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Anonymization Method - EnumValue Replacement Text - Property Caption</note>
         </trans-unit>
         <trans-unit id="Enum 573987696 - EnumValue 4103079883 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Bulk Delete</source>
