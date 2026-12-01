@@ -2,7 +2,7 @@
   "id": "0453c3a7-6761-4154-908d-6c3322716a41",
   "name": "Admin-Toolbox Tests",
   "publisher": "Waldemar Brakowski",
-  "version": "29.0.0.0",
+  "version": "29.1.0.0",
   "brief": "",
   "description": "Automated test suite for the Admin-Toolbox extension.",
   "privacyStatement": "",
@@ -15,7 +15,7 @@
       "id": "cafd90e7-34f2-4ff9-ae7e-ae1210bc1841",
       "name": "Admin-Toolbox",
       "publisher": "Waldemar Brakowski",
-      "version": "29.0.0.0"
+      "version": "29.1.0.0"
     },
     {
       "id": "dd0be2ea-f733-4d65-bb34-a28f4624fb14",

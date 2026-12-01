@@ -72,7 +72,7 @@ The Admin Toolbox can modify and delete large amounts of data. Observe the follo
 A compiled app is available in the root folder of the repository (`Waldemar Brakowski_Admin-Toolbox_<version>.app`).
 
 ```powershell
-Publish-NAVApp -ServerInstance <ServerInstance> -Path "<path>\Waldemar Brakowski_Admin-Toolbox_29.0.0.0.app" -SkipVerification
+Publish-NAVApp -ServerInstance <ServerInstance> -Path "<path>\Waldemar Brakowski_Admin-Toolbox_29.1.0.0.app" -SkipVerification
 Sync-NAVApp -ServerInstance <ServerInstance> -Name "Admin-Toolbox"
 Install-NAVApp -ServerInstance <ServerInstance> -Name "Admin-Toolbox"
 ```
