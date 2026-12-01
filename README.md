@@ -33,8 +33,8 @@ The extension combines several community tools in one app and adds a backup syst
 | Area | Description | Origin |
 |---|---|---|
 | Record deletion | Delete the records of many tables at once, with suggestions for transactional tables | [Record Deletion Tool](https://navinsights.net/2020/04/02/record-deletion-tool/) by Waldemar Brakowski, based on the NAV tool by Olof Simren |
-| Table relation check | Find records that refer to related records that do not exist | Record Deletion Tool |
-| Record anonymization | Replace names, addresses, e-mail addresses, phone numbers and bank data in a test database with consistent anonymous values | Record Deletion Tool |
+| Table relation check | Find records that refer to related records that do not exist | Waldemar Brakowski |
+| Record anonymization | Replace names, addresses, e-mail addresses, phone numbers and bank data in a test database with consistent anonymous values | Waldemar Brakowski |
 | Table Editor | Modify, rename, create or delete records in any table | Yuri Mishin |
 | Table backups | Create, export, import and restore table backups in JSON format | Waldemar Brakowski |
 | Audit log | Log of all operations with field level change history | Waldemar Brakowski |
