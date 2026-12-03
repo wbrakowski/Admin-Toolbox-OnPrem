@@ -12,6 +12,17 @@ This app has a Cloud sibling with the same core features: **Record-Deletion-Tool
 2. If it is a significant new feature: update the tool's description in **Most-Useful-BC-Repositories** (`C:\Users\walde\Documents\AL\Github\Most-Useful-BC-Repositories\README.md`, section "Admin Toolbox OnPrem").
 3. If it is a significant new feature: offer a blog post on the GitHub Pages blog (`C:\Users\walde\Documents\navinsights`, Hugo, `content/posts/<slug>.html`, deploys on push to `main`). Match the existing writing style: English, first person, short paragraphs, practical, HTML body in the WordPress block style of the existing posts (see `al-reports-dont-have-to-be-painful-10-tips-tricks-that-save-time-and-sanity.html`). Always let the user approve the draft before pushing.
 
+## Public Repository: No Customer or Employer Internals
+This repository is public. Nothing that belongs to a customer or to the author's employer may end up here, in any file (code, tests, comments, README, CHANGELOG, these instructions, commit messages, PR texts, screenshots):
+- No customer names, employer names, project names, ticket numbers or names of people.
+- No names, object IDs, table or field names of customer apps or of non-public partner apps; no table lists, profiles or rules written for them. Code and tests only refer to Microsoft standard objects and to this repo's own objects.
+- No customer data, not even as test data or example values. Use the test app's own dummy tables and invented values.
+- No internal paths, URLs, server, container or environment names.
+- Anything customer-specific (for example profiles or settings for a customer app) lives as a configuration file outside this repo and is loaded at runtime. The repo only contains the generic mechanism.
+- When a finding comes from customer work, describe it generically ("another app in the same id range") and leave out where it came from.
+
+Before every commit, search the changed files for such names. If one is found, remove it and tell the user.
+
 ## Repository Layout
 
 - **`app/`**: the main app (`app/app.json`, `app/src/...`, `app/Translations/`, `app/.netpackages/`), ID range 51000-51099. All objects use `namespace AdminToolbox;` with explicit `using` statements (without a namespace the fallback to Base App objects is gone), including `app/src/dotnet.al`. `internalsVisibleTo` lists the test app.
