@@ -6,6 +6,14 @@ All notable changes to the Admin Toolbox are documented in this file. The format
 
 ### Changed
 
+- The upgrade migrates Anonymization Method 0 (Replacement Text) to 4 in each company. Zero is now empty. Other numbers and field defaults are unchanged. Recompile dependent extensions and update numeric mappings before deployment. Use a data upgrade for existing installations.
+
+### Fixed
+
+- An interrupted anonymization rolls back changes and log entries for the whole run in the current company. Restart the run after correcting the error.
+
+### Changed
+
 - Table backups now stream version 2 JSON with a table ID and record count. Import and restore validate the data before writing. Legacy arrays remain readable and ambiguous decimal values require a choice before restore.
 - Import reads multiline files. Restore handles large integers and empty text keys without truncating overlong fields.
 

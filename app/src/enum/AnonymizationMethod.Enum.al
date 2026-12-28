@@ -4,7 +4,11 @@ enum 51005 "Anonymization Method"
 {
     Extensible = false;
 
-    value(0; "Replacement Text")
+    value(0; " ")
+    {
+        Caption = ' ', Locked = true;
+    }
+    value(4; "Replacement Text")
     {
         Caption = 'Replacement Text';
     }

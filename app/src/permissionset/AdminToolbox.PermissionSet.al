@@ -26,6 +26,7 @@ permissionset 51000 "Admin Toolbox"
         tabledata "Temp Unlicensed Object" = RIMD,
         // Codeunits
         codeunit "Admin Tool Mgt." = X,
+        codeunit "Admin Tool Upgrade" = X,
         codeunit "Audit Log Mgt." = X,
         codeunit "Event Subscribers" = X,
         codeunit "Powershell Mgt." = X,

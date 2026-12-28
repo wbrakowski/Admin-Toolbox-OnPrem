@@ -18,6 +18,11 @@ table 51101 "Admin Tool Test PK Target"
             ToolTip = 'Specifies the primary key, whose name contains filter special characters to test relation checks against such tables.';
         }
 #pragma warning restore LC0092
+        field(2; Description; Text[100])
+        {
+            Caption = 'Description';
+            ToolTip = 'Specifies the value used to test anonymization across two tables.';
+        }
     }
 
     keys
