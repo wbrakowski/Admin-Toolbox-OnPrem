@@ -322,7 +322,15 @@ Values are stored independent of the language and region settings, so that backu
 
 ![Restore a backup](images/restore-confirm.png)
 
-The records are inserted one by one. Existing records are not changed. Records that already exist or that cannot be inserted are counted as failed, and the restore continues. The result message shows how many records were restored. A value in the backup that cannot be converted stops the affected record and names the value and the field. If no record can be inserted, the restore ends with an error. The backup records the restore date.
+Before inserting any records, the toolbox checks the JSON structure, primary key fields and text lengths. For version 2 it also checks the table ID, record count, supported field names and field conversions. Fix any reported errors in the source file and import it again. The checks do not run insert triggers or predict duplicate keys.
+
+Records are inserted one by one. Existing records stay unchanged. Duplicate keys and failed inserts count as failures. If no record can be inserted, the restore ends with an error. The backup records the restore date after a successful or partial restore.
+
+#### Backup compatibility
+
+New files use a JSON object with `formatVersion` set to 2, the numeric `tableId`, a `records` array and the actual `recordCount`. Older versions of the toolbox expect a bare array. Upgrade the destination before transferring a new backup.
+
+Existing backups and files containing a bare JSON array remain readable. They have no table ID, so verify the selected table yourself. For ambiguous legacy decimals such as `1.234`, choose the decimal separator of the original backup once per restore. A decimal point means 1.234 and a decimal comma means 1234. Cancel if unsure. Unattended restores stop on ambiguity. For other regional values and option captions use the original session region and language. Legacy field conversion errors still fail only the affected record.
 
 ### Export, import and cleanup
 

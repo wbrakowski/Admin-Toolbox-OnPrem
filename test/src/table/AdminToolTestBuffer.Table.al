@@ -133,6 +133,11 @@ table 51100 "Admin Tool Test Buffer"
             Caption = 'Short Code';
             ToolTip = 'Specifies a short code, used to test that a replacement never exceeds the field length.';
         }
+        field(24; "Big Integer Value"; BigInteger)
+        {
+            Caption = 'Big Integer Value';
+            ToolTip = 'Specifies a value outside the 32-bit integer range for backup tests.';
+        }
     }
 
     keys

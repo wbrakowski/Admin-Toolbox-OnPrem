@@ -2,6 +2,13 @@
 
 All notable changes to the Admin Toolbox are documented in this file. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
+## [Unreleased]
+
+### Changed
+
+- Table backups now stream version 2 JSON with a table ID and record count. Import and restore validate the data before writing. Legacy arrays remain readable and ambiguous decimal values require a choice before restore.
+- Import reads multiline files. Restore handles large integers and empty text keys without truncating overlong fields.
+
 ## [29.1.0.0] - 2026-12-01
 
 ### Added

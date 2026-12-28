@@ -3999,6 +3999,66 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Backup Type - EnumValue Snapshot - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Codeunit 555356780 - Method 1057921455 - NamedType 3720241846" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Record %1 is missing the primary key field %2.</source>
+          <target>Im Datensatz %1 fehlt das Primärschlüsselfeld %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Record number, %2 = Field name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - Method CheckPrimaryKey - NamedType KeyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 555356780 - Method 2296618969 - NamedType 993205865" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Record %1 must be a JSON object.</source>
+          <target>Datensatz %1 muss ein JSON-Objekt sein.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Record number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - Method CheckRows - NamedType RowErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 555356780 - Method 1977193927 - NamedType 1137750012" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Record %1 contains an invalid value for field %2.</source>
+          <target>Datensatz %1 enthält einen ungültigen Wert für Feld %2.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Record number, %2 = Field name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - Method CheckValue - NamedType BadFieldErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 555356780 - Method 2198463004 - NamedType 2454178366" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel,Point as decimal separator,Comma as decimal separator</source>
+          <target>Abbrechen,Punkt als Dezimaltrennzeichen,Komma als Dezimaltrennzeichen</target>
+          <note from="Developer" annotates="general" priority="2">Keep exactly three comma-separated items.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - Method ChooseSeparator - NamedType ChoicesLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 555356780 - Method 2198463004 - NamedType 1796981176" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The legacy value %1 in field %2 is ambiguous. Which decimal separator was used for this backup?</source>
+          <target>Der Wert %1 im Feld %2 ist mehrdeutig. Welches Dezimaltrennzeichen wurde für diese Sicherung verwendet?</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Decimal value, %2 = Field name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - Method ChooseSeparator - NamedType QuestionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 555356780 - Method 2198463004 - NamedType 4148992451" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Restore stopped. Specify the decimal separator for the legacy backup.</source>
+          <target>Wiederherstellung abgebrochen. Geben Sie das Dezimaltrennzeichen der alten Sicherung an.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - Method ChooseSeparator - NamedType AmbiguousErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 555356780 - Method 512619660 - NamedType 3953340345" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unsupported or missing backup format version. Expected version 2.</source>
+          <target>Nicht unterstützte oder fehlende Sicherungsformatversion. Version 2 wird erwartet.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - Method ReadVersionedRows - NamedType VersionErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 555356780 - Method 512619660 - NamedType 1439172077" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The backup does not match the selected table %1.</source>
+          <target>Die Sicherung passt nicht zur ausgewählten Tabelle %1.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Target table ID</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - Method ReadVersionedRows - NamedType TableErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 555356780 - Method 512619660 - NamedType 1377788994" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The backup record count is missing or does not match the data.</source>
+          <target>Die Anzahl der Datensätze fehlt oder stimmt nicht mit den Sicherungsdaten überein.</target>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - Method ReadVersionedRows - NamedType CountErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 555356780 - Method 3719586023 - NamedType 3326744153" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Record %1 contains field %2, which cannot be restored in the selected table.</source>
+          <target>Datensatz %1 enthält das Feld %2, das in der ausgewählten Tabelle nicht wiederhergestellt werden kann.</target>
+          <note from="Developer" annotates="general" priority="2">%1 = Record number, %2 = Field name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - Method CheckRowFields - NamedType UnknownFieldErr</note>
+        </trans-unit>
       </group>
     </body>
   </file>
