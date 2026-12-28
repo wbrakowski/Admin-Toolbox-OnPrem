@@ -452,6 +452,94 @@ page 51001 "Admin Toolbox"
                     end;
                 }
             }
+            group(ProfileActions)
+            {
+                Caption = 'Profiles';
+                action(ApplyProfile)
+                {
+                    Caption = 'Apply Profile';
+                    Image = Apply;
+                    ToolTip = 'Select a profile and replace or extend the marked tables without deleting records.';
+
+                    trigger OnAction()
+                    var
+                        ApplyDialog: Page "Apply Deletion Profile";
+                    begin
+                        if ApplyDialog.RunModal() <> Action::OK then
+                            exit;
+                        ApplyDialog.ApplySelection();
+                        CurrPage.Update(false);
+                    end;
+                }
+                action(SaveSelection)
+                {
+                    Caption = 'Save as Profile';
+                    Image = Save;
+                    ToolTip = 'Save all marked tables in this company as a new shared profile.';
+
+                    trigger OnAction()
+                    var
+                        DialogPage: Page "New Deletion Profile";
+                        Source: Enum "Deletion Profile Source";
+                        NewCode: Code[20];
+                        Description: Text[100];
+                    begin
+                        if DialogPage.RequestNew(false, NewCode, Description, Source) then
+                            Profiles.SaveSelection(NewCode, Description, false);
+                    end;
+                }
+                action(UpdateSelection)
+                {
+                    Caption = 'Update Profile';
+                    Image = Refresh;
+                    ToolTip = 'Replace the profile contents across all companies with the marked tables.';
+
+                    trigger OnAction()
+                    var
+                        Profile: Record "Deletion Profile";
+                        ConfirmManagement: Codeunit "Confirm Management";
+                        ProfileLookup: Page "Deletion Profiles";
+                        UpdateQst: Label 'Replace all tables in profile %1 for every company with this company''s selection?', Comment = '%1 = profile code';
+                    begin
+                        ProfileLookup.LookupMode(true);
+                        if ProfileLookup.RunModal() <> Action::LookupOK then
+                            exit;
+                        ProfileLookup.GetRecord(Profile);
+                        Profile.TestField(Code);
+                        if ConfirmManagement.GetResponseOrDefault(StrSubstNo(UpdateQst, Profile.Code), false) then
+                            Profiles.SaveSelection(Profile.Code, Profile.Description, true);
+                    end;
+                }
+                action(GenerateProfile)
+                {
+                    Caption = 'Generate Profile';
+                    Image = Suggest;
+                    ToolTip = 'Generate a new profile from standard suggestions for one area or all areas.';
+
+                    trigger OnAction()
+                    var
+                        DialogPage: Page "New Deletion Profile";
+                        Source: Enum "Deletion Profile Source";
+                        NewCode: Code[20];
+                        Description: Text[100];
+                    begin
+                        if DialogPage.RequestNew(true, NewCode, Description, Source) then
+                            Profiles.Generate(NewCode, Description, Source);
+                    end;
+                }
+                action(ManageProfiles)
+                {
+                    Caption = 'Manage Profiles';
+                    Image = List;
+                    ToolTip = 'Edit, copy, validate, import, export or delete shared profiles.';
+
+                    trigger OnAction()
+                    begin
+                        Page.RunModal(Page::"Deletion Profiles");
+                        CurrPage.Update(false);
+                    end;
+                }
+            }
             group(Anonymization)
             {
                 Caption = 'Anonymization';
@@ -579,6 +667,16 @@ page 51001 "Admin Toolbox"
                 {
                 }
             }
+            group(Category_Profiles)
+            {
+                Caption = 'Profiles';
+
+                actionref(ApplyProfile_Promoted; ApplyProfile) { }
+                actionref(SaveSelection_Promoted; SaveSelection) { }
+                actionref(UpdateSelection_Promoted; UpdateSelection) { }
+                actionref(GenerateProfile_Promoted; GenerateProfile) { }
+                actionref(ManageProfiles_Promoted; ManageProfiles) { }
+            }
             group(Category_Anonymization)
             {
                 Caption = 'Anonymization';
@@ -609,6 +707,7 @@ page 51001 "Admin Toolbox"
         }
     }
     var
+        Profiles: Codeunit "Deletion Profile Mgt.";
         AdminToolMgt: Codeunit "Admin Tool Mgt.";
         EnvironmentInformation: Codeunit "Environment Information";
         IsOnPrem: Boolean;

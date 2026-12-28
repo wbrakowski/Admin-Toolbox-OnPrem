@@ -268,6 +268,96 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Table Audit Log Entry - Field User ID - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Table 1094710409 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deletion Profile</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Deletion Profile - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1094710409 - Method 804474859 - NamedType 430254759" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Copy the profile to use a different code.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Deletion Profile - Method OnRename - NamedType RenameErr</note>
+        </trans-unit>
+        <trans-unit id="Table 1094710409 - Field 3004954119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the unique profile code shared by all companies.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Deletion Profile - Field Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1094710409 - Field 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Deletion Profile - Field Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1094710409 - Field 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the purpose of this selection.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Deletion Profile - Field Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1094710409 - Field 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Deletion Profile - Field Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 1094710409 - Field 666729213 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies how many tables the profile selects.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Deletion Profile - Field No. of Tables - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 1094710409 - Field 666729213 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. of Tables</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Deletion Profile - Field No. of Tables - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3507161395 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deletion Profile Line</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Deletion Profile Line - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3507161395 - Method 3198910548 - NamedType 3177803720" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Table %1 (%2) is missing, protected or belongs to a different object. Check the profile.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = table ID, %2 = name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Deletion Profile Line - Method CheckIdentity - NamedType InvalidErr</note>
+        </trans-unit>
+        <trans-unit id="Table 3507161395 - Field 2766253784 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the application that owns the table.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Deletion Profile Line - Field App ID - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3507161395 - Field 2766253784 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>App ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Deletion Profile Line - Field App ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3507161395 - Field 3498366530 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the profile that includes this table.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Deletion Profile Line - Field Profile Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3507161395 - Field 3498366530 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Profile Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Deletion Profile Line - Field Profile Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3507161395 - Field 3135334477 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the table to mark when applying this profile.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Deletion Profile Line - Field Table ID - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3507161395 - Field 3135334477 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Table ID</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Deletion Profile Line - Field Table ID - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Table 3507161395 - Field 3808951907 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the original object name, checked again before applying.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Deletion Profile Line - Field Table Name - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Table 3507161395 - Field 3808951907 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Table Name</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Table Deletion Profile Line - Field Table Name - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Table 4165286058 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Field Change History</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -977,6 +1067,36 @@
           <source>%1 old audit log entries were deleted.</source>
           <note from="Developer" annotates="general" priority="2">%1 = Number of deleted entries</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Audit Log Mgt. - Method DeleteOldAuditLogs - NamedType AuditEntriesDeletedMsg</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3448541449 - NamedType 3177803720" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Invalid deletion profile. Check the format version, profile code, table identities and duplicate IDs.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Deletion Profile JSON - NamedType InvalidErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 3448541449 - NamedType 2049650529" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Protected table %1 cannot be imported.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = table ID</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Deletion Profile JSON - NamedType ProtectedErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2651205793 - NamedType 3777985252" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select at least one table.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Deletion Profile Mgt. - NamedType EmptyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2651205793 - NamedType 1830439019" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Table %1 is not in this company's list. Run Refresh Table List first.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = table ID</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Deletion Profile Mgt. - NamedType MissingErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2651205793 - Method 4049040094 - NamedType 53700791" size-unit="char" translate="yes" xml:space="preserve">
+          <source>You need SUPER permissions to manage deletion profiles.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Deletion Profile Mgt. - Method CheckAccess - NamedType SuperRequiredErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 2651205793 - Method 226815333 - NamedType 3529219039" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Profile %1 already exists. Choose another code.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Deletion Profile Mgt. - Method CreateHeader - NamedType ExistsErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 4224254571 - Method 2839364610 - NamedType 966007232" size-unit="char" translate="yes" xml:space="preserve">
           <source>*.*</source>
@@ -1768,6 +1888,66 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action OpenDashboard - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3768843830 - Action 2082874714 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Profiles</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action ProfileActions - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3768843830 - Action 3559192433 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select a profile and replace or extend the marked tables without deleting records.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action ApplyProfile - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3768843830 - Action 3559192433 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Apply Profile</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action ApplyProfile - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3768843830 - Action 232520300 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Generate a new profile from standard suggestions for one area or all areas.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action GenerateProfile - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3768843830 - Action 232520300 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Generate Profile</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action GenerateProfile - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3768843830 - Action 2072388251 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Edit, copy, validate, import, export or delete shared profiles.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action ManageProfiles - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3768843830 - Action 2072388251 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manage Profiles</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action ManageProfiles - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3768843830 - Action 4009189387 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Save all marked tables in this company as a new shared profile.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action SaveSelection - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3768843830 - Action 4009189387 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Save as Profile</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action SaveSelection - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3768843830 - Action 3858155579 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Replace the profile contents across all companies with the marked tables.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action UpdateSelection - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 3768843830 - Action 3858155579 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Update Profile</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action UpdateSelection - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3768843830 - Action 3858155579 - Method 1377591017 - NamedType 3646957145" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Replace all tables in profile %1 for every company with this company's selection?</source>
+          <note from="Developer" annotates="general" priority="2">%1 = profile code</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action UpdateSelection - Method OnAction - NamedType UpdateQst</note>
+        </trans-unit>
         <trans-unit id="Page 3768843830 - Action 53297715 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Record Deletion</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -1942,6 +2122,11 @@
           <source>Process</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action Category_Process - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3768843830 - Action 1890235929 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Profiles</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Admin Toolbox - Action Category_Profiles - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 3768843830 - Action 2726749494 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Tables</source>
@@ -2243,6 +2428,56 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page AllObj - Control Object Type - Property ToolTip</note>
         </trans-unit>
+        <trans-unit id="Page 2996294253 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Apply Deletion Profile</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Apply Deletion Profile - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2996294253 - NamedType 3744809383" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Select a deletion profile.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Apply Deletion Profile - NamedType SelectErr</note>
+        </trans-unit>
+        <trans-unit id="Page 2996294253 - Control 748389113 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether to replace or extend the marked tables in this company. Neither option deletes records.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Apply Deletion Profile - Control ApplyMode - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2996294253 - Control 748389113 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Apply Mode</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Apply Deletion Profile - Control ApplyMode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2996294253 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the description of the selected profile.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Apply Deletion Profile - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2996294253 - Control 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Apply Deletion Profile - Control Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2996294253 - Control 670040818 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the shared profile to apply to the current company.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Apply Deletion Profile - Control ProfileCode - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2996294253 - Control 670040818 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Profile Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Apply Deletion Profile - Control ProfileCode - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2996294253 - Control 2834750015 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies how many tables the profile contains.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Apply Deletion Profile - Control TableCount - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2996294253 - Control 2834750015 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>No. of Tables</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Apply Deletion Profile - Control TableCount - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 1913454349 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Audit Log Entries</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -2473,6 +2708,86 @@
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page Create Table Backup - Control UseFilterField - Property Caption</note>
         </trans-unit>
+        <trans-unit id="Page 3630295381 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deletion Profile (All Companies)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Deletion Profile Card - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 3630295381 - Control 2445482498 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>General</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Deletion Profile Card - Control General - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2625676318 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Tables</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Deletion Profile Lines - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 2625676318 - Control 3920084379 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies whether the original table still exists and is not protected.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Deletion Profile Lines - Control Available - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 2625676318 - Control 3920084379 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Available</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Deletion Profile Lines - Control Available - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 502015008 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Deletion Profiles (All Companies)</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Deletion Profiles - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 502015008 - Action 1862121591 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Check all table identities and their availability in this company.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Deletion Profiles - Action CheckProfile - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 502015008 - Action 1862121591 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Validate</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Deletion Profiles - Action CheckProfile - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 502015008 - Action 1862121591 - Method 1377591017 - NamedType 3811670313" size-unit="char" translate="yes" xml:space="preserve">
+          <source>%1 tables are available.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = number of tables</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Deletion Profiles - Action CheckProfile - Method OnAction - NamedType ValidMsg</note>
+        </trans-unit>
+        <trans-unit id="Page 502015008 - Action 614319602 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Create a separate copy of the selected profile.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Deletion Profiles - Action CopyProfile - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 502015008 - Action 614319602 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Copy Profile</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Deletion Profiles - Action CopyProfile - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 502015008 - Action 3330397729 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Download the selected profile without business data.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Deletion Profiles - Action ExportProfile - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 502015008 - Action 3330397729 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Export JSON</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Deletion Profiles - Action ExportProfile - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 502015008 - Action 1623981370 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import a new profile. Existing codes are never overwritten.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Deletion Profiles - Action ImportProfile - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 502015008 - Action 1623981370 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Import JSON</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Deletion Profiles - Action ImportProfile - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 502015008 - Action 2082874714 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Profiles</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page Deletion Profiles - Action ProfileActions - Property Caption</note>
+        </trans-unit>
         <trans-unit id="Page 4165286058 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Field Change History</source>
           <note from="Developer" annotates="general" priority="2"></note>
@@ -2582,6 +2897,41 @@
           <source>Specifies the value of the Read Permission field.</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Page License Permissions - Control Read Permission - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1873095549 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>New Deletion Profile</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page New Deletion Profile - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1873095549 - Control 3004954119 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies a new code shared across companies.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page New Deletion Profile - Control Code - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1873095549 - Control 3004954119 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Code</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page New Deletion Profile - Control Code - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1873095549 - Control 3461834954 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies what this profile is used for.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page New Deletion Profile - Control Description - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1873095549 - Control 3461834954 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Description</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page New Deletion Profile - Control Description - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Page 1873095549 - Control 3379441404 - Property 1295455071" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Specifies the area to generate without changing the current selection.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page New Deletion Profile - Control Template - Property ToolTip</note>
+        </trans-unit>
+        <trans-unit id="Page 1873095549 - Control 3379441404 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Standard Suggestions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Page New Deletion Profile - Control Template - Property Caption</note>
         </trans-unit>
         <trans-unit id="Page 1569293126 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
           <source>Objects in License</source>
@@ -3382,6 +3732,71 @@
           <source>Snapshot</source>
           <note from="Developer" annotates="general" priority="2"></note>
           <note from="Xliff Generator" annotates="general" priority="3">Enum Backup Type - EnumValue Snapshot - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3728603564 - EnumValue 2318734275 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Add to Selection</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Deletion Profile Apply Mode - EnumValue Add - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3728603564 - EnumValue 2320886912 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Replace Selection</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Deletion Profile Apply Mode - EnumValue Replace - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3141383734 - EnumValue 3703598467 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>All standard suggestions</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Deletion Profile Source - EnumValue All - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3141383734 - EnumValue 1972443056 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>CRM</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Deletion Profile Source - EnumValue CRM - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3141383734 - EnumValue 17419004 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Finance</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Deletion Profile Source - EnumValue Finance - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3141383734 - EnumValue 2105307182 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Inventory</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Deletion Profile Source - EnumValue Inventory - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3141383734 - EnumValue 2818324089 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Job</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Deletion Profile Source - EnumValue Job - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3141383734 - EnumValue 124933732 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Manufacturing</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Deletion Profile Source - EnumValue Manufacturing - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3141383734 - EnumValue 3448339824 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Other</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Deletion Profile Source - EnumValue Other - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3141383734 - EnumValue 395510365 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Purchase</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Deletion Profile Source - EnumValue Purchase - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3141383734 - EnumValue 1406942772 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Sales</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Deletion Profile Source - EnumValue Sales - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3141383734 - EnumValue 2187938695 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Service</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Deletion Profile Source - EnumValue Service - Property Caption</note>
+        </trans-unit>
+        <trans-unit id="Enum 3141383734 - EnumValue 1484878399 - Property 2879900210" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Warehouse</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Enum Deletion Profile Source - EnumValue Warehouse - Property Caption</note>
         </trans-unit>
       </group>
     </body>
