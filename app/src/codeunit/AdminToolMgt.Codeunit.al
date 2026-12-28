@@ -455,7 +455,7 @@ codeunit 51000 "Admin Tool Mgt."
             exit(true);
 
         exit(TableID in [
-            Database::"Admin Toolbox Setup", Database::"Audit Log Entry", Database::"Field Change History", Database::"Deletion Profile", Database::"Deletion Profile Line", Database::"Deletion Preview Buffer",
+            Database::"Admin Toolbox Setup", Database::"Audit Log Entry", Database::"Field Change History", Database::"Deletion Profile", Database::"Deletion Profile Line", Database::"Deletion Preview Buffer", Database::"Deletion Dependency Buffer", Database::"Dependency Match",
             Database::"Record Anonymization Field", Database::"Record Deletion", Database::"Record Deletion Rel. Error", Database::"Table Backup"]);
     end;
 
@@ -538,8 +538,7 @@ codeunit 51000 "Admin Tool Mgt."
     internal procedure CreateBackupsBeforeDeletion(var RecordDeletion: Record "Record Deletion"; var UpdateDialog: Dialog; var BackupCount: Integer): Boolean
     var
         AdminToolboxSetup: Record "Admin Toolbox Setup";
-        TableBackupMgt: Codeunit "Table Backup Mgt.";
-        BackupOperationType: Enum "Backup Operation Type";
+        ContinueDeletion: Boolean;
     begin
         BackupCount := 0;
         RecordDeletion.SetRange("Delete Records", true);
@@ -549,22 +548,30 @@ codeunit 51000 "Admin Tool Mgt."
         if not AdminToolboxSetup."Auto Backup Before Deletion" then
             exit(true);
 
-        if not ConfirmBackupCreation(AdminToolboxSetup, UpdateDialog) then
-            exit(true);
+        // This scope owns the dialog while both confirmation prompts are displayed.
+        UpdateDialog.Close();
+        ContinueDeletion := ConfirmAndCreateBackups(RecordDeletion, AdminToolboxSetup, BackupCount);
+        UpdateDialog.Open(GetDeletingRecordsText());
+        exit(ContinueDeletion);
+    end;
 
-        if not ConfirmTablesWithUnsupportedFields(RecordDeletion, TableBackupMgt, UpdateDialog) then
+    local procedure ConfirmAndCreateBackups(var RecordDeletion: Record "Record Deletion"; AdminToolboxSetup: Record "Admin Toolbox Setup"; var BackupCount: Integer): Boolean
+    var
+        TableBackupMgt: Codeunit "Table Backup Mgt.";
+        BackupOperationType: Enum "Backup Operation Type";
+    begin
+        if not ConfirmBackupCreation(AdminToolboxSetup) then
+            exit(true);
+        if not ConfirmTablesWithUnsupportedFields(RecordDeletion, TableBackupMgt) then
             exit(false);
 
         BackupCount := CreateBackupsForTables(RecordDeletion, AdminToolboxSetup, TableBackupMgt, BackupOperationType);
         ShowBackupCompletionMessage(BackupCount);
-
-        // Reopen the deletion dialog
-        UpdateDialog.Open(GetDeletingRecordsText());
         exit(true);
     end;
 
     // One question for all flagged tables that contain field types that are skipped by the backup (BLOB, Media, RecordID, ...)
-    local procedure ConfirmTablesWithUnsupportedFields(var RecordDeletion: Record "Record Deletion"; var TableBackupMgt: Codeunit "Table Backup Mgt."; var UpdateDialog: Dialog): Boolean
+    local procedure ConfirmTablesWithUnsupportedFields(var RecordDeletion: Record "Record Deletion"; var TableBackupMgt: Codeunit "Table Backup Mgt."): Boolean
     var
         ConfirmManagement: Codeunit "Confirm Management";
         AffectedTables: Text;
@@ -582,7 +589,6 @@ codeunit 51000 "Admin Tool Mgt."
         if AffectedTables = '' then
             exit(true);
 
-        UpdateDialog.Close();
         exit(ConfirmManagement.GetResponseOrDefault(StrSubstNo(UnsupportedFieldsQst, AffectedTables), true));
     end;
 
@@ -599,7 +605,7 @@ codeunit 51000 "Admin Tool Mgt."
         end;
     end;
 
-    local procedure ConfirmBackupCreation(var AdminToolboxSetup: Record "Admin Toolbox Setup"; var UpdateDialog: Dialog): Boolean
+    local procedure ConfirmBackupCreation(var AdminToolboxSetup: Record "Admin Toolbox Setup"): Boolean
     var
         ConfirmManagement: Codeunit "Confirm Management";
         BackupSkippedMsg: Label 'No backup was created. The records will be deleted without a backup.';
@@ -608,10 +614,8 @@ codeunit 51000 "Admin Tool Mgt."
         if not AdminToolboxSetup."Prompt for Backup" then
             exit(true);
 
-        UpdateDialog.Close();
         if not ConfirmManagement.GetResponseOrDefault(CreateBackupQst, true) then begin
             Message(BackupSkippedMsg);
-            UpdateDialog.Open(GetDeletingRecordsText());
             exit(false);
         end;
 

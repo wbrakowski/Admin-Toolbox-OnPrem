@@ -19,6 +19,7 @@ codeunit 51111 "Admin Tool Preview Test"
         Total: BigInteger;
         EmptyCount: Integer;
         BlockedCount: Integer;
+        AcceptSource: Boolean;
 
     [Test]
     procedure CountsOnlyMarkedTablesWithoutSideEffects()
@@ -170,6 +171,366 @@ codeunit 51111 "Admin Tool Preview Test"
         OlderBackup.Delete(false);
         RestoreSelection();
     end;
+
+    [Test]
+    procedure DirectDependenciesRespectSelectionAndRefresh()
+    var
+        TempDetails: Record "Deletion Dependency Buffer" temporary;
+        Data: Record "Admin Tool Test Buffer";
+        Dependencies: Codeunit "Deletion Dependency Mgt.";
+    begin
+        TempBuffer.Reset();
+        TempBuffer.DeleteAll(false);
+        TempBuffer.Init();
+        TempBuffer."Table ID" := Database::"Admin Tool Test PK Target";
+        TempBuffer.Insert(false);
+        Assert.IsTrue(Data.IsEmpty(), 'Use an empty test buffer.');
+        Dependencies.Analyze(TempBuffer, TempDetails);
+        Assert.IsTrue(TempDetails.Get(Database::"Admin Tool Test PK Target", Database::"Admin Tool Test Buffer", 16), 'Missing inbound field.');
+        Assert.IsFalse(TempDetails.Attention, 'An empty source has no visible rows.');
+        Assert.AreEqual(1, TempDetails.Count(), 'Unexpected inbound fields.');
+
+        Data."No." := 'DEPENDENCY';
+        Data.Insert(true);
+        Dependencies.Analyze(TempBuffer, TempDetails);
+        Assert.IsTrue(TempBuffer.Get(Database::"Admin Tool Test PK Target"), 'Missing target.');
+        Assert.AreEqual(1, TempBuffer."Dependency Count", 'Refresh should not duplicate fields.');
+        Assert.IsTrue(TempBuffer."Review Dependencies", 'Nonempty unmarked sources need review.');
+
+        TempBuffer.Init();
+        TempBuffer."Table ID" := Database::"Admin Tool Test Buffer";
+        TempBuffer.Insert(false);
+        TempBuffer.SetRange("Table ID", Database::"Admin Tool Test PK Target");
+        Dependencies.Analyze(TempBuffer, TempDetails);
+        Assert.AreEqual(1, TempBuffer.Count(), 'The input view must be preserved.');
+        Assert.IsTrue(TempDetails.Get(Database::"Admin Tool Test PK Target", Database::"Admin Tool Test Buffer", 16), 'Missing selected source.');
+        Assert.IsFalse(TempDetails.Attention, 'Marked source outside the filter should be recognized.');
+        Assert.IsTrue(TempBuffer.Get(Database::"Admin Tool Test PK Target"), 'Missing target after refresh.');
+        Assert.IsFalse(TempBuffer."Review Dependencies", 'Refresh should clear old warnings.');
+        TempBuffer."All Companies" := true;
+        TempBuffer.Modify(false);
+        Dependencies.Analyze(TempBuffer, TempDetails);
+        Assert.IsTrue(TempDetails.Get(Database::"Admin Tool Test PK Target", Database::"Admin Tool Test Buffer", 16), 'Missing shared target.');
+        Assert.IsTrue(TempDetails.Attention, 'Shared targets require cross-company review.');
+        Assert.IsTrue(TempDetails.Status.Contains(Format(Enum::"Dependency State"::Selected)), 'Shared scope must preserve the selected state.');
+        Data.Delete(true);
+        TempBuffer.Reset();
+        TempBuffer.DeleteAll(false);
+        Dependencies.Analyze(TempBuffer, TempDetails);
+        Assert.IsTrue(TempDetails.IsEmpty(), 'No selection must clear stale details.');
+    end;
+
+    [Test]
+    [HandlerFunctions('DependenciesHandler')]
+    procedure AnalyzeAndOpenDirectDependencies()
+    var
+        PreviewPage: TestPage "Deletion Preview";
+    begin
+        GuardSelection();
+        MarkTable(Database::"Admin Tool Test PK Target");
+        PreviewPage.OpenView();
+        Assert.IsFalse(PreviewPage.ViewDependencies.Enabled(), 'Run the analysis first.');
+        PreviewPage.AnalyzeDependencies.Invoke();
+        PreviewPage."Dependency Count".AssertEquals(1);
+        PreviewPage.RefreshPreview.Invoke();
+        PreviewPage."Dependency Count".AssertEquals(1);
+        PreviewPage.ViewDependencies.Invoke();
+        PreviewPage.Close();
+        RestoreSelection();
+    end;
+
+    [ModalPageHandler]
+    procedure DependenciesHandler(var Details: TestPage "Deletion Dependencies")
+    begin
+        Assert.IsTrue(Details.First(), 'Dependency list is empty.');
+        Details."Source ID".AssertEquals(Database::"Admin Tool Test Buffer");
+        Details."Source Field".AssertEquals('Related Special PK No.');
+        Assert.IsFalse(Details.Next(), 'Unexpected additional field.');
+    end;
+
+    [Test]
+    procedure SelfReferencesAndBlockedSourcesRemainVisible()
+    var
+        TempDetails: Record "Deletion Dependency Buffer" temporary;
+        Dependencies: Codeunit "Deletion Dependency Mgt.";
+    begin
+        TempBuffer.Reset();
+        TempBuffer.DeleteAll(false);
+        TempBuffer.Init();
+        TempBuffer."Table ID" := Database::"Admin Tool Test Buffer";
+        TempBuffer.Blocked := true;
+        TempBuffer.Insert(false);
+        TempBuffer.Init();
+        TempBuffer."Table ID" := Database::"Admin Tool Test PK Target";
+        TempBuffer.Insert(false);
+
+        Dependencies.Analyze(TempBuffer, TempDetails);
+        Assert.IsTrue(TempDetails.Get(Database::"Admin Tool Test PK Target", Database::"Admin Tool Test Buffer", 16), 'Missing reference from a blocked table.');
+        Assert.IsTrue(TempDetails.Attention, 'A blocked source cannot be treated as covered.');
+        TempDetails.SetRange("Target ID", Database::"Admin Tool Test Buffer");
+        TempDetails.SetRange("Source ID", Database::"Admin Tool Test Buffer");
+        Assert.AreEqual(3, TempDetails.Count(), 'Expected explicit, implicit and GUID self-references.');
+    end;
+
+    [Test]
+    procedure MatchesExcludeBlanksAndExistingOrphans()
+    var
+        TempDetails: Record "Deletion Dependency Buffer" temporary;
+        TempMatches: Record "Dependency Match" temporary;
+        Data: Record "Admin Tool Test Buffer";
+        Target: Record "Admin Tool Test PK Target";
+        Dependencies: Codeunit "Deletion Dependency Mgt.";
+    begin
+        GuardSelection();
+        Assert.IsTrue(Data.IsEmpty() and Target.IsEmpty(), 'Use empty test tables.');
+        MarkTable(Database::"Admin Tool Test PK Target");
+        Target."Code & No. (Key)" := '0';
+        Target.Insert(true);
+        Data."No." := 'MATCH';
+        Data."Related Special PK No." := Target."Code & No. (Key)";
+        Data.Insert(true);
+        Data."No." := 'ORPHAN';
+        Data."Related Special PK No." := 'MISSING';
+        Data.Insert(true);
+        Data."No." := 'BLANK';
+        Data."Related Special PK No." := '';
+        Data.Insert(true);
+        Preview.Build(TempBuffer, Total, EmptyCount, BlockedCount);
+        Dependencies.Analyze(TempBuffer, TempDetails);
+        Assert.IsTrue(TempDetails.Get(Database::"Admin Tool Test PK Target", Database::"Admin Tool Test Buffer", 16), 'Missing field.');
+
+        Dependencies.FindMatches(TempDetails, TempMatches);
+        Assert.AreEqual(1, TempMatches.Count(), 'Only a live reference should be reported.');
+        Assert.IsTrue(Data.Get('MATCH') and TempMatches.FindFirst(), 'Expected a matching record.');
+        Assert.AreEqual(Data.RecordId(), TempMatches."Source Record", 'Unexpected source.');
+        Target.Delete(true);
+        Dependencies.FindMatches(TempDetails, TempMatches);
+        Assert.IsTrue(TempMatches.IsEmpty(), 'Old results must be cleared.');
+        Data.DeleteAll(false);
+        RestoreSelection();
+    end;
+
+    [Test]
+    [HandlerFunctions('ConfirmSource')]
+    procedure AddSourceRequiresConfirmationAndRevalidatesTarget()
+    var
+        TempDetails: Record "Deletion Dependency Buffer" temporary;
+        Selection: Record "Record Deletion";
+        Dependencies: Codeunit "Deletion Dependency Mgt.";
+    begin
+        GuardSelection();
+        MarkTable(Database::"Admin Tool Test PK Target");
+        MarkTable(Database::"Admin Tool Test Buffer");
+        Assert.IsTrue(Selection.Get(Database::"Admin Tool Test Buffer"), 'Missing source.');
+        Selection."Delete Records" := false;
+        Selection.Modify(false);
+        Preview.Build(TempBuffer, Total, EmptyCount, BlockedCount);
+        Dependencies.Analyze(TempBuffer, TempDetails);
+        Assert.IsTrue(TempDetails.Get(Database::"Admin Tool Test PK Target", Database::"Admin Tool Test Buffer", 16), 'Missing field.');
+        AcceptSource := false;
+        Assert.IsFalse(Dependencies.AddSource(TempDetails), 'Cancel should preserve the selection.');
+        Assert.IsTrue(Selection.Get(Database::"Admin Tool Test Buffer") and not Selection."Delete Records", 'Cancellation changed a mark.');
+        AcceptSource := true;
+        Assert.IsTrue(Dependencies.AddSource(TempDetails), 'Expected a new mark.');
+        Preview.Build(TempBuffer, Total, EmptyCount, BlockedCount);
+        Dependencies.Analyze(TempBuffer, TempDetails);
+        Assert.IsTrue(TempDetails.Get(Database::"Admin Tool Test PK Target", Database::"Admin Tool Test Buffer", 16), 'Missing selected field.');
+        Assert.IsFalse(TempDetails.Attention, 'The referencing table is selected.');
+        RestoreSelection();
+        asserterror Dependencies.AddSource(TempDetails);
+        Assert.ExpectedError('Refresh the preview');
+    end;
+
+    [ConfirmHandler]
+    procedure ConfirmSource(Question: Text[1024]; var Reply: Boolean)
+    begin
+        Assert.IsTrue(Question.Contains('ALL records'), 'Warn about the full table.');
+        Reply := AcceptSource;
+    end;
+
+    [Test]
+    [HandlerFunctions('SelectDependencyHandler,MatchesHandler,ConfirmSource')]
+    procedure MarkFromDetailsRefreshesPreview()
+    var
+        Selection: Record "Record Deletion";
+        PreviewPage: TestPage "Deletion Preview";
+    begin
+        GuardSelection();
+        MarkTable(Database::"Admin Tool Test PK Target");
+        MarkTable(Database::"Admin Tool Test Buffer");
+        Assert.IsTrue(Selection.Get(Database::"Admin Tool Test Buffer"), 'Missing source.');
+        Selection."Delete Records" := false;
+        Selection.Modify(false);
+        AcceptSource := true;
+        PreviewPage.OpenView();
+        PreviewPage.AnalyzeDependencies.Invoke();
+        PreviewPage.SelectedTables.AssertEquals(1);
+        PreviewPage.ViewDependencies.Invoke();
+        PreviewPage.SelectedTables.AssertEquals(2);
+        PreviewPage.Close();
+        RestoreSelection();
+    end;
+
+    [ModalPageHandler]
+    procedure SelectDependencyHandler(var Details: TestPage "Deletion Dependencies")
+    begin
+        Assert.IsTrue(Details.First(), 'Missing referencing table.');
+        Details.CheckReferences.Invoke();
+        Details.AddSourceTable.Invoke();
+    end;
+
+    [ModalPageHandler]
+    procedure MatchesHandler(var Matches: TestPage "Dependency Matches")
+    begin
+        Assert.IsFalse(Matches.First(), 'Unexpected reference in empty test tables.');
+    end;
+
+    [Test]
+    [HandlerFunctions('ConfirmSource')]
+    procedure AddDistinctSelectedSourcesOnce()
+    var
+        TempDetails: Record "Deletion Dependency Buffer" temporary;
+        Selection: Record "Record Deletion";
+        Dependencies: Codeunit "Deletion Dependency Mgt.";
+    begin
+        GuardSelection();
+        MarkTable(18);
+        PrepareUnmarkedSource(21);
+        PrepareUnmarkedSource(36);
+        PrepareUnmarkedSource(37);
+        Preview.Build(TempBuffer, Total, EmptyCount, BlockedCount);
+        Dependencies.Analyze(TempBuffer, TempDetails);
+        TempDetails.SetRange("Target ID", 18);
+        TempDetails.SetFilter("Source ID", '21|36');
+        Assert.IsTrue(TempDetails.Count() > 2, 'Expected multiple references from a single table.');
+        AcceptSource := false;
+        Assert.IsFalse(Dependencies.AddSources(TempDetails), 'Cancel should preserve both source marks.');
+        Assert.IsTrue(Selection.Get(21) and not Selection."Delete Records", 'Cancellation changed a mark.');
+        Assert.IsTrue(Selection.Get(36) and not Selection."Delete Records", 'Cancellation changed a mark.');
+        AcceptSource := true;
+        Assert.IsTrue(Dependencies.AddSources(TempDetails), 'Both source tables should be added.');
+        Assert.IsTrue(Selection.Get(21) and Selection."Delete Records", 'First source was skipped.');
+        Assert.IsTrue(Selection.Get(36) and Selection."Delete Records", 'Second source was skipped.');
+        Assert.IsTrue(Selection.Get(37) and not Selection."Delete Records", 'Unselected source changed.');
+        RestoreSelection();
+    end;
+
+    [Test]
+    [HandlerFunctions('ConfirmMixedSources')]
+    procedure MixedSourcesExcludeProtectedTables()
+    var
+        TempDetails: Record "Deletion Dependency Buffer" temporary;
+        Selection: Record "Record Deletion";
+        Dependencies: Codeunit "Deletion Dependency Mgt.";
+    begin
+        GuardSelection();
+        MarkTable(18);
+        PrepareUnmarkedSource(21);
+        PrepareUnmarkedSource(Database::"Record Deletion");
+        Preview.Build(TempBuffer, Total, EmptyCount, BlockedCount);
+        Dependencies.Analyze(TempBuffer, TempDetails);
+        TempDetails.Init();
+        TempDetails."Target ID" := 18;
+        TempDetails."Source ID" := Database::"Record Deletion";
+        TempDetails."Field No." := 1;
+        TempDetails."Source Table" := 'Protected fixture';
+        TempDetails.Insert(false);
+        TempDetails.SetRange("Target ID", 18);
+        TempDetails.SetFilter("Source ID", '%1|%2', 21, Database::"Record Deletion");
+        AcceptSource := false;
+        Assert.IsFalse(Dependencies.AddSources(TempDetails), 'Cancel should preserve the marks.');
+        Assert.IsTrue(Selection.Get(21) and not Selection."Delete Records", 'Cancellation added the eligible table.');
+        AcceptSource := true;
+        Assert.IsTrue(Dependencies.AddSources(TempDetails), 'Expected only the eligible source.');
+        Assert.IsTrue(Selection.Get(21) and Selection."Delete Records", 'Eligible table missing.');
+        Assert.IsTrue(Selection.Get(Database::"Record Deletion") and not Selection."Delete Records", 'Protected table marked.');
+        RestoreSelection();
+    end;
+
+    [ConfirmHandler]
+    procedure ConfirmMixedSources(Question: Text[1024]; var Reply: Boolean)
+    begin
+        Assert.IsTrue(Question.Contains('Add 1 entire') and Question.Contains('Not added:') and Question.Contains('Protected fixture') and Question.Contains('is protected'), 'Missing eligible count or reason.');
+        Reply := AcceptSource;
+    end;
+
+    [Test]
+    procedure ConditionalFieldExplainsWhyRowsCannotBeChecked()
+    var
+        TempDetails: Record "Deletion Dependency Buffer" temporary;
+        TempMatches: Record "Dependency Match" temporary;
+        Dependencies: Codeunit "Deletion Dependency Mgt.";
+        Issue: Text;
+    begin
+        GuardSelection();
+        MarkTable(27);
+        TempDetails."Target ID" := 27;
+        TempDetails."Source ID" := 37;
+        TempDetails."Field No." := 6;
+        TempMatches."Line No." := 1;
+        TempMatches.Insert(false);
+        Issue := Dependencies.FindMatches(TempDetails, TempMatches);
+        Assert.IsTrue(Issue.Contains('depending on other fields'), 'Sales Line No. depends on Type.');
+        Assert.IsTrue(TempMatches.IsEmpty(), 'Stale matches must not be shown.');
+        RestoreSelection();
+    end;
+
+
+    local procedure PrepareUnmarkedSource(TableID: Integer)
+    var
+        Selection: Record "Record Deletion";
+    begin
+        MarkTable(TableID);
+        Assert.IsTrue(Selection.Get(TableID), 'Missing fixture.');
+        Selection."Delete Records" := false;
+        Selection.Modify(false);
+    end;
+
+
+    [Test]
+    [HandlerFunctions('VisibleRowsHandler')]
+    procedure AffectedRowsDisplayDistinctKeysAndReferences()
+    var
+        TempDetails: Record "Deletion Dependency Buffer" temporary;
+        TempMatches: Record "Dependency Match" temporary;
+        Data: Record "Admin Tool Test Buffer";
+        Target: Record "Admin Tool Test PK Target";
+        Dependencies: Codeunit "Deletion Dependency Mgt.";
+        Results: Page "Dependency Matches";
+    begin
+        GuardSelection();
+        Assert.IsTrue(Data.IsEmpty() and Target.IsEmpty(), 'Use empty test tables.');
+        MarkTable(Database::"Admin Tool Test PK Target");
+        Target."Code & No. (Key)" := 'C100';
+        Target.Insert(true);
+        Data."Related Special PK No." := Target."Code & No. (Key)";
+        Data."No." := 'ORDER-01';
+        Data.Insert(true);
+        Data."No." := 'ORDER-02';
+        Data.Insert(true);
+        TempDetails."Target ID" := Database::"Admin Tool Test PK Target";
+        TempDetails."Source ID" := Database::"Admin Tool Test Buffer";
+        TempDetails."Field No." := 16;
+        Assert.AreEqual('', Dependencies.FindMatches(TempDetails, TempMatches), 'Expected a direct relation.');
+        Results.SetMatches(TempMatches, 'Test');
+        Results.RunModal();
+        Data.DeleteAll(false);
+        Target.Delete(true);
+        RestoreSelection();
+    end;
+
+    [ModalPageHandler]
+    procedure VisibleRowsHandler(var Matches: TestPage "Dependency Matches")
+    begin
+        Assert.IsTrue(Matches.First(), 'Missing first row.');
+        Assert.IsTrue(Matches."Record Key".Value().Contains('ORDER-01'), 'Missing first record key.');
+        Matches."Reference Value".AssertEquals('C100');
+        Assert.IsTrue(Matches.Next(), 'Missing second row.');
+        Assert.IsTrue(Matches."Record Key".Value().Contains('ORDER-02'), 'Missing second record key.');
+        Matches."Reference Value".AssertEquals('C100');
+        Assert.IsFalse(Matches.Next(), 'Unexpected extra row.');
+    end;
+
 
     local procedure RestoreSelection()
     var

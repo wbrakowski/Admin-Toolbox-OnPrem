@@ -165,6 +165,14 @@ The record deletion removes all records from the marked tables. Typical uses are
 
 The **Tables** list shows all tables of the database except system tables and the tables of the Admin Toolbox itself. The columns are Table ID, Table Name, Table Caption, **No. of Table Relation Errors**, **No. of Records** and **Delete Records**. Records are only deleted from tables for which **Delete Records** is selected.
 
+### Incoming references before deletion
+
+In **Preview Deletion**, choose **Analyze Dependencies** to refresh all marks and find direct inbound table relations. The count is the number of source fields, including self-references and conditional links. **Refresh Preview** repeats the analysis. Open **View Dependencies** to see which sources are unmarked, selected, empty, blocked or unavailable. Check other companies separately for shared data.
+
+For an unmarked source, **Show Affected Records** scans the visible rows in this company on demand. Each row shows the source record key and the value linking it to the marked table. For example, two orders for one customer show distinct document numbers and the same customer number. This can take time on large tables. Blank text and null GUIDs are ignored. Conditions, alternatives, composite keys and unsupported types require manual review. The analysis cannot predict trigger effects, indirect links, hidden records or references implemented only in code.
+
+During analysis, a progress dialog shows the source table ID, the number of relations checked and the percentage complete. Close **Affected Records** to return to **Direct Dependencies**. Select one or more rows and choose **Add Selected Tables to Deletion List**. The confirmation lists each new source table once and explains which sources were skipped. For example, when Customer is marked, choose the Customer No. field on Cust. Ledger Entry to see which entries would lose their customer link. Already marked tables are skipped. A later deletion affects every record in these tables, including unrelated records. Cancel to leave all marks unchanged. Review the expanded selection before deletion. The analysis itself never deletes records or changes profiles.
+
 ### Procedure
 
 1. **Refresh Table List** (group Tables). Adds tables that are not yet in the list. Run it again after you installed new apps.
