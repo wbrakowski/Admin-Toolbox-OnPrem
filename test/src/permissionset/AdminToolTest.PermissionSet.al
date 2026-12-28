@@ -20,6 +20,7 @@ permissionset 51100 "Admin Tool Test"
         codeunit "Admin Tool Backup Test" = X,
         codeunit "Admin Tool Deletion Test" = X,
         codeunit "Admin Tool Page Test" = X,
+        codeunit "Admin Tool Preview Test" = X,
         codeunit "Admin Tool Profile Test" = X,
         codeunit "Admin Tool Setup Test" = X,
         codeunit "Admin Tool Table Editor Test" = X;

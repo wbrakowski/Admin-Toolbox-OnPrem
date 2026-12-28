@@ -424,6 +424,17 @@ page 51001 "Admin Toolbox"
                         CurrPage.Update(false);
                     end;
                 }
+                action(PreviewDeletion)
+                {
+                    Caption = 'Preview Deletion';
+                    Image = View;
+                    ToolTip = 'Counts records in all marked tables without deleting data or running triggers.';
+
+                    trigger OnAction()
+                    begin
+                        Page.RunModal(Page::"Deletion Preview");
+                    end;
+                }
                 action(DeleteRecords)
                 {
                     AboutText = 'Use this action to delete the records that were suggested to you or that you marked for deletion yourself.';
@@ -658,6 +669,9 @@ page 51001 "Admin Toolbox"
                 Caption = 'Deletion';
 
                 actionref(SuggestsRecords_Promoted; SuggestsRecords)
+                {
+                }
+                actionref(PreviewDeletion_Promoted; PreviewDeletion)
                 {
                 }
                 actionref(DeleteRecords_Promoted; DeleteRecords)
