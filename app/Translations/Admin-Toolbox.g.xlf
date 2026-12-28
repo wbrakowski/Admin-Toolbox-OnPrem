@@ -1143,6 +1143,41 @@
           <note from="Developer" annotates="general" priority="2">%1 = Entry No., %2 = JSON Preview</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - NamedType ViewBackupDataMsg</note>
         </trans-unit>
+        <trans-unit id="Codeunit 555356780 - Method 1057921455 - NamedType 3720241846" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Record %1 is missing the primary key field %2.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Record number, %2 = Field name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - Method CheckPrimaryKey - NamedType KeyErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 555356780 - Method 3719586023 - NamedType 3326744153" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Record %1 contains field %2, which cannot be restored in the selected table.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Record number, %2 = Field name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - Method CheckRowFields - NamedType UnknownFieldErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 555356780 - Method 2296618969 - NamedType 993205865" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Record %1 must be a JSON object.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Record number</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - Method CheckRows - NamedType RowErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 555356780 - Method 1977193927 - NamedType 1137750012" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Record %1 contains an invalid value for field %2.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Record number, %2 = Field name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - Method CheckValue - NamedType BadFieldErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 555356780 - Method 2198463004 - NamedType 2454178366" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Cancel,Point as decimal separator,Comma as decimal separator</source>
+          <note from="Developer" annotates="general" priority="2">Keep exactly three comma-separated items.</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - Method ChooseSeparator - NamedType ChoicesLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 555356780 - Method 2198463004 - NamedType 1796981176" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The legacy value %1 in field %2 is ambiguous. Which decimal separator was used for this backup?</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Decimal value, %2 = Field name</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - Method ChooseSeparator - NamedType QuestionLbl</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 555356780 - Method 2198463004 - NamedType 4148992451" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Restore stopped. Specify the decimal separator for the legacy backup.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - Method ChooseSeparator - NamedType AmbiguousErr</note>
+        </trans-unit>
         <trans-unit id="Codeunit 555356780 - Method 1570998342 - NamedType 1837596097" size-unit="char" translate="yes" xml:space="preserve">
           <source>Table %1 %2 contains fields of a type that cannot be backed up (for example BLOB, Media or RecordID). These fields are skipped in the backup and cannot be restored.\\Do you want to continue?</source>
           <note from="Developer" annotates="general" priority="2">%1 = Table ID, %2 = Table Name</note>
@@ -1162,6 +1197,21 @@
           <source>Creating Backup...\\Table ID: #1######\\Records: #2######\\Status: #3##################</source>
           <note from="Developer" annotates="general" priority="2">%1 = Table ID, %2 = No. of Records, %3 = Status</note>
           <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - Method OpenBackupProgressDialog - NamedType CreatingBackupTxt</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 555356780 - Method 512619660 - NamedType 3953340345" size-unit="char" translate="yes" xml:space="preserve">
+          <source>Unsupported or missing backup format version. Expected version 2.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - Method ReadVersionedRows - NamedType VersionErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 555356780 - Method 512619660 - NamedType 1439172077" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The backup does not match the selected table %1.</source>
+          <note from="Developer" annotates="general" priority="2">%1 = Target table ID</note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - Method ReadVersionedRows - NamedType TableErr</note>
+        </trans-unit>
+        <trans-unit id="Codeunit 555356780 - Method 512619660 - NamedType 1377788994" size-unit="char" translate="yes" xml:space="preserve">
+          <source>The backup record count is missing or does not match the data.</source>
+          <note from="Developer" annotates="general" priority="2"></note>
+          <note from="Xliff Generator" annotates="general" priority="3">Codeunit Table Backup Mgt. - Method ReadVersionedRows - NamedType CountErr</note>
         </trans-unit>
         <trans-unit id="Codeunit 555356780 - Method 116217714 - NamedType 1118926904" size-unit="char" translate="yes" xml:space="preserve">
           <source>Do you want to restore %1 records to table %2?\\The backed up records will be inserted into the table. Records that already exist cannot be inserted again and are reported as failed.</source>

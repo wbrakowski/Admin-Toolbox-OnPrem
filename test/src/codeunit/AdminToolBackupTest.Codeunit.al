@@ -2,6 +2,7 @@ namespace AdminToolbox.Test;
 
 using AdminToolbox;
 using System.TestLibraries.Utilities;
+using System.Utilities;
 
 codeunit 51100 "Admin Tool Backup Test"
 {
@@ -13,6 +14,7 @@ codeunit 51100 "Admin Tool Backup Test"
         TableBackupMgt: Codeunit "Table Backup Mgt.";
         LastMessage: Text;
         ConfirmReply: Boolean;
+        DecimalChoice: Integer;
 
     [MessageHandler]
     procedure MessageHandler(Message: Text[1024])
@@ -572,6 +574,7 @@ codeunit 51100 "Admin Tool Backup Test"
         TestBuffer: Record "Admin Tool Test Buffer";
         TableBackup: Record "Table Backup";
         InStream: InStream;
+        Header: JsonObject;
         JSONArray: JsonArray;
         JSONToken: JsonToken;
         JSONText: Text;
@@ -592,7 +595,11 @@ codeunit 51100 "Admin Tool Backup Test"
         TableBackup."Backup Data".CreateInStream(InStream, TextEncoding::UTF8);
         InStream.ReadText(JSONText);
 
-        Assert.IsTrue(JSONArray.ReadFrom(JSONText), 'Backup data should be a valid JSON array. JSON: ' + JSONText);
+        Assert.IsTrue(Header.ReadFrom(JSONText), 'Backup must be a JSON object.');
+        Assert.AreEqual(2, Header.GetInteger('formatVersion'), 'Unexpected backup version.');
+        Assert.AreEqual(Database::"Admin Tool Test Buffer", Header.GetInteger('tableId'), 'Unexpected table.');
+        Assert.AreEqual(3, Header.GetInteger('recordCount'), 'Unexpected record count.');
+        JSONArray := Header.GetArray('records');
         Assert.AreEqual(3, JSONArray.Count(), 'Unexpected number of JSON objects.');
         JSONArray.Get(1, JSONToken);
         Assert.IsTrue(JSONToken.IsObject(), 'Array entries should be JSON objects.');
@@ -623,7 +630,7 @@ codeunit 51100 "Admin Tool Backup Test"
         TableBackup.CalcFields("Backup Data");
         TableBackup."Backup Data".CreateInStream(InStream, TextEncoding::UTF8);
         InStream.ReadText(JSONText);
-        Assert.AreEqual('[]', JSONText, 'An empty table should be stored as an empty JSON array.');
+        Assert.AreEqual('{"formatVersion":2,"tableId":51100,"records":[],"recordCount":0}', JSONText, 'An empty backup must include an empty array and its metadata.');
     end;
 
     [Test]
@@ -933,6 +940,281 @@ codeunit 51100 "Admin Tool Backup Test"
         TableBackup."Backup Date Time" := BackupDateTime;
         TableBackup.Modify(false);
         exit(TableBackup."Entry No.");
+    end;
+
+    [StrMenuHandler]
+    procedure DecimalSeparatorHandler(Options: Text[1024]; var Choice: Integer; Instruction: Text[1024])
+    begin
+        Choice := DecimalChoice;
+    end;
+
+    local procedure ImportText(Data: Text): Integer
+    var
+        TempBlob: Codeunit "Temp Blob";
+        Input: InStream;
+        Output: OutStream;
+    begin
+        TempBlob.CreateOutStream(Output, TextEncoding::UTF8);
+        Output.WriteText(Data);
+        TempBlob.CreateInStream(Input, TextEncoding::UTF8);
+        exit(TableBackupMgt.ImportBackupStream(Database::"Admin Tool Test Buffer", 'test.json', Input));
+    end;
+
+    local procedure SetBackupData(var TableBackup: Record "Table Backup"; Data: Text)
+    var
+        Output: OutStream;
+    begin
+        TableBackup.Init();
+        TableBackup."Table ID" := Database::"Admin Tool Test Buffer";
+        TableBackup.Insert(true);
+        TableBackup."Backup Data".CreateOutStream(Output, TextEncoding::UTF8);
+        Output.WriteText(Data);
+        TableBackup.Modify(true);
+    end;
+
+    [Test]
+    [HandlerFunctions('MessageHandler')]
+    procedure ImportMultilineBackupRestoresInvariantDecimal()
+    var
+        TableBackup: Record "Table Backup";
+        TestBuffer: Record "Admin Tool Test Buffer";
+        Data: TextBuilder;
+    begin
+        TestBuffer.DeleteAll(false);
+        Data.AppendLine('{"formatVersion":2,"tableId":51100,');
+        Data.AppendLine('"records":[{"No.":"NEW","Decimal Value":"1.234"}],"recordCount":1}');
+        Assert.IsTrue(TableBackup.Get(ImportText(Data.ToText())), 'Imported backup not found.');
+        Assert.AreEqual(1, TableBackup."No. of Records", 'Incorrect import count.');
+        TableBackupMgt.RestoreFromJSON(TableBackup);
+        Assert.IsTrue(TestBuffer.Get('NEW'), 'Missing imported record.');
+        Assert.AreEqual(1.234, TestBuffer."Decimal Value", 'Versioned decimals must use the invariant format.');
+        TestBuffer.DeleteAll(false);
+    end;
+
+    [Test]
+    procedure ImportRejectsUnknownVersion()
+    var
+        TableBackup: Record "Table Backup";
+        BeforeCount: Integer;
+    begin
+        BeforeCount := TableBackup.Count();
+        asserterror ImportText('{"formatVersion":3,"tableId":51100,"records":[],"recordCount":0}');
+        Assert.ExpectedError('Unsupported or missing backup format version');
+        Assert.AreEqual(BeforeCount, TableBackup.Count(), 'Invalid import left a backup.');
+    end;
+
+    [Test]
+    procedure ImportRejectsWrongTable()
+    var
+        TableBackup: Record "Table Backup";
+        BeforeCount: Integer;
+    begin
+        BeforeCount := TableBackup.Count();
+        asserterror ImportText('{"formatVersion":2,"tableId":51101,"records":[],"recordCount":0}');
+        Assert.ExpectedError('does not match the selected table');
+        Assert.AreEqual(BeforeCount, TableBackup.Count(), 'Invalid import left a backup.');
+    end;
+
+    [Test]
+    procedure ImportRejectsCountMismatch()
+    var
+        TableBackup: Record "Table Backup";
+        BeforeCount: Integer;
+    begin
+        BeforeCount := TableBackup.Count();
+        asserterror ImportText('{"formatVersion":2,"tableId":51100,"records":[],"recordCount":1}');
+        Assert.ExpectedError('record count is missing');
+        Assert.AreEqual(BeforeCount, TableBackup.Count(), 'Invalid import left a backup.');
+    end;
+
+    [Test]
+    procedure ImportRejectsInvalidJSON()
+    var
+        TableBackup: Record "Table Backup";
+        BeforeCount: Integer;
+    begin
+        BeforeCount := TableBackup.Count();
+        asserterror ImportText('{');
+        Assert.ExpectedError('invalid JSON format');
+        Assert.AreEqual(BeforeCount, TableBackup.Count(), 'Invalid import left a backup.');
+    end;
+
+    [Test]
+    procedure ImportRejectsInvalidRow()
+    var
+        TableBackup: Record "Table Backup";
+        BeforeCount: Integer;
+    begin
+        BeforeCount := TableBackup.Count();
+        asserterror ImportText('[{"No.":"A"},false]');
+        Assert.ExpectedError('Record 2 must be a JSON object');
+        Assert.AreEqual(BeforeCount, TableBackup.Count(), 'Invalid import left a backup.');
+    end;
+
+    [Test]
+    procedure ImportRejectsMissingKey()
+    var
+        TableBackup: Record "Table Backup";
+        BeforeCount: Integer;
+    begin
+        BeforeCount := TableBackup.Count();
+        asserterror ImportText('[{"No.":"A"},{"Description":"B"}]');
+        Assert.ExpectedError('Record 2 is missing the primary key field');
+        Assert.AreEqual(BeforeCount, TableBackup.Count(), 'Invalid import left a backup.');
+    end;
+
+    [Test]
+    procedure ImportRejectsNullKey()
+    var
+        TableBackup: Record "Table Backup";
+        BeforeCount: Integer;
+    begin
+        BeforeCount := TableBackup.Count();
+        asserterror ImportText('[{"No.":null}]');
+        Assert.ExpectedError('missing the primary key field');
+        Assert.AreEqual(BeforeCount, TableBackup.Count(), 'Invalid import left a backup.');
+    end;
+
+    [Test]
+    procedure ImportRejectsLongKey()
+    var
+        TableBackup: Record "Table Backup";
+        BeforeCount: Integer;
+    begin
+        BeforeCount := TableBackup.Count();
+        asserterror ImportText('[{"No.":"123456789012345678901"}]');
+        Assert.ExpectedError('invalid value for field');
+        Assert.AreEqual(BeforeCount, TableBackup.Count(), 'Invalid import left a backup.');
+    end;
+
+    [Test]
+    procedure ImportRejectsInvalidDecimal()
+    var
+        TableBackup: Record "Table Backup";
+        BeforeCount: Integer;
+    begin
+        BeforeCount := TableBackup.Count();
+        asserterror ImportText('{"formatVersion":2,"tableId":51100,"records":[{"No.":"D","Decimal Value":"bad"}],"recordCount":1}');
+        Assert.ExpectedError('invalid value for field');
+        Assert.AreEqual(BeforeCount, TableBackup.Count(), 'Invalid import left a backup.');
+    end;
+
+    [Test]
+    procedure RestoreChecksLastRowBeforeInserting()
+    var
+        TestBuffer: Record "Admin Tool Test Buffer";
+        TableBackup: Record "Table Backup";
+    begin
+        TestBuffer.DeleteAll(false);
+        SetBackupData(TableBackup, '{"formatVersion":2,"tableId":51100,"records":[{"No.":"A"},{"No.":"B","Integer Value":"bad"}],"recordCount":2}');
+        asserterror TableBackupMgt.RestoreFromJSON(TableBackup);
+        Assert.ExpectedError('Record 2 contains an invalid value');
+        Assert.IsTrue(TestBuffer.IsEmpty(), 'No record should be inserted.');
+    end;
+
+    [Test]
+    [HandlerFunctions('DecimalSeparatorHandler,MessageHandler')]
+    procedure RestoreLegacyDecimalComma()
+    var
+        TestBuffer: Record "Admin Tool Test Buffer";
+        TableBackup: Record "Table Backup";
+    begin
+        TestBuffer.DeleteAll(false);
+        DecimalChoice := 3;
+        Assert.IsTrue(TableBackup.Get(ImportText('[{"No.":"OLD","Decimal Value":"1.234"},{"No.":"OLD2","Decimal Value":"2.345"}]')), 'Imported backup not found.');
+        TableBackupMgt.RestoreFromJSON(TableBackup);
+        Assert.IsTrue(TestBuffer.Get('OLD'), 'Missing legacy record.');
+        Assert.AreEqual(1234, TestBuffer."Decimal Value", 'Wrong decimal interpretation.');
+        Assert.IsTrue(TestBuffer.Get('OLD2'), 'Missing second legacy record.');
+        Assert.AreEqual(2345, TestBuffer."Decimal Value", 'Choice must apply to the entire backup.');
+        TestBuffer.DeleteAll(false);
+    end;
+
+    [Test]
+    [HandlerFunctions('DecimalSeparatorHandler,MessageHandler')]
+    procedure RestoreLegacyDecimalPoint()
+    var
+        TestBuffer: Record "Admin Tool Test Buffer";
+        TableBackup: Record "Table Backup";
+    begin
+        TestBuffer.DeleteAll(false);
+        DecimalChoice := 2;
+        Assert.IsTrue(TableBackup.Get(ImportText('[{"No.":"OLD","Decimal Value":"1.234"},{"No.":"OLD2","Decimal Value":"2.345"}]')), 'Imported backup not found.');
+        TableBackupMgt.RestoreFromJSON(TableBackup);
+        Assert.IsTrue(TestBuffer.Get('OLD'), 'Missing legacy record.');
+        Assert.AreEqual(1.234, TestBuffer."Decimal Value", 'Wrong decimal interpretation.');
+        Assert.IsTrue(TestBuffer.Get('OLD2'), 'Missing second legacy record.');
+        Assert.AreEqual(2.345, TestBuffer."Decimal Value", 'Choice must apply to the entire backup.');
+        TestBuffer.DeleteAll(false);
+    end;
+
+    [Test]
+    [HandlerFunctions('DecimalSeparatorHandler')]
+    procedure RestoreLegacyDecimalCancel()
+    var
+        TestBuffer: Record "Admin Tool Test Buffer";
+        TableBackup: Record "Table Backup";
+    begin
+        TestBuffer.DeleteAll(false);
+        DecimalChoice := 1;
+        SetBackupData(TableBackup, '[{"No.":"OLD","Decimal Value":"1.234"}]');
+        asserterror TableBackupMgt.RestoreFromJSON(TableBackup);
+        Assert.ExpectedError('Restore stopped.');
+        Assert.IsTrue(TestBuffer.IsEmpty(), 'Cancel must prevent inserts.');
+    end;
+
+    [Test]
+    procedure ImportRejectsUnknownVersionedField()
+    begin
+        asserterror ImportText('{"formatVersion":2,"tableId":51100,"records":[{"No.":"A","Removed Field":"X"}],"recordCount":1}');
+        Assert.ExpectedError('Record 1 contains field Removed Field');
+    end;
+
+    [Test]
+    procedure ImportRejectsRegionalDecimalInVersionedBackup()
+    begin
+        asserterror ImportText('{"formatVersion":2,"tableId":51100,"records":[{"No.":"A","Decimal Value":"1,234"}],"recordCount":1}');
+        Assert.ExpectedError('Record 1 contains an invalid value');
+    end;
+
+    [Test]
+    [HandlerFunctions('MessageHandler')]
+    procedure LegacyEmptyCodeDoesNotReusePreviousKey()
+    var
+        TableBackup: Record "Table Backup";
+        TestBuffer: Record "Admin Tool Test Buffer";
+    begin
+        TestBuffer.DeleteAll(false);
+        SetBackupData(TableBackup, '[{"No.":"FIRST"},{"No.":"","Description":"Empty key"}]');
+        TableBackupMgt.RestoreFromJSON(TableBackup);
+        Assert.IsTrue(TestBuffer.Get(''), 'An empty key must not reuse the previous key.');
+        Assert.AreEqual('Empty key', TestBuffer.Description, 'Wrong record.');
+        TestBuffer.DeleteAll(false);
+    end;
+
+    [Test]
+    [HandlerFunctions('MessageHandler')]
+    procedure BackupRestoresBigIntegerAboveIntegerRange()
+    var
+        TestBuffer: Record "Admin Tool Test Buffer";
+        TableBackup: Record "Table Backup";
+        Expected: BigInteger;
+        EntryNo: Integer;
+    begin
+        TestBuffer.DeleteAll(false);
+        Expected := 2147483647;
+        Expected += 1;
+        TestBuffer.Init();
+        TestBuffer."No." := 'BIG';
+        TestBuffer."Big Integer Value" := Expected;
+        TestBuffer.Insert(false);
+        EntryNo := TableBackupMgt.CreateBackup(Database::"Admin Tool Test Buffer", Enum::"Backup Type"::"JSON Export", Enum::"Backup Operation Type"::"Manual Backup", 'BigInteger', false);
+        Assert.IsTrue(TableBackup.Get(EntryNo), 'Backup not found.');
+        TestBuffer.DeleteAll(false);
+        TableBackupMgt.RestoreFromJSON(TableBackup);
+        Assert.IsTrue(TestBuffer.Get('BIG'), 'Missing record with a large integer.');
+        Assert.AreEqual(Expected, TestBuffer."Big Integer Value", 'Large integer changed during restore.');
+        TestBuffer.DeleteAll(false);
     end;
 
     local procedure GetJSONObjectText(JSONToken: JsonToken; PropertyName: Text): Text

@@ -10,7 +10,6 @@ codeunit 51003 "Table Backup Mgt."
     procedure CreateBackup(TableID: Integer; BackupType: Enum "Backup Type"; OperationType: Enum "Backup Operation Type"; BackupDescription: Text[250]; ConfirmUnsupportedFields: Boolean): Integer
     var
         TableBackup: Record "Table Backup";
-        RecordRef: RecordRef;
         ProgressDialog: Dialog;
         BackupTypeToUse: Enum "Backup Type";
     begin
@@ -28,10 +27,6 @@ codeunit 51003 "Table Backup Mgt."
         TableBackup.Description := BackupDescription;
         TableBackup.Insert(true);
 
-        RecordRef.Open(TableID);
-        TableBackup."No. of Records" := RecordRef.Count();
-        RecordRef.Close();
-
         OpenBackupProgressDialog(ProgressDialog, TableBackup, 'Converting data to backup format...');
         if BackupTypeToUse = BackupTypeToUse::Snapshot then
             AssignSnapshotTableId(TableBackup);
@@ -45,7 +40,6 @@ codeunit 51003 "Table Backup Mgt."
     procedure CreateBackupWithFilter(TableID: Integer; BackupType: Enum "Backup Type"; OperationType: Enum "Backup Operation Type"; BackupDescription: Text[250]; FilterView: Text; ConfirmUnsupportedFields: Boolean): Integer
     var
         TableBackup: Record "Table Backup";
-        RecordRef: RecordRef;
         ProgressDialog: Dialog;
         BackupTypeToUse: Enum "Backup Type";
     begin
@@ -63,11 +57,6 @@ codeunit 51003 "Table Backup Mgt."
         TableBackup.Description := BackupDescription;
         TableBackup."Filter View" := CopyStr(FilterView, 1, MaxStrLen(TableBackup."Filter View"));
         TableBackup.Insert(true);
-
-        RecordRef.Open(TableID);
-        RecordRef.SetView(FilterView);
-        TableBackup."No. of Records" := RecordRef.Count();
-        RecordRef.Close();
 
         OpenBackupProgressDialog(ProgressDialog, TableBackup, 'Converting filtered data to backup format...');
         ExportTableToJSONWithFilter(TableBackup, FilterView, ProgressDialog);
@@ -112,7 +101,6 @@ codeunit 51003 "Table Backup Mgt."
 
         ProgressDialog.Open(CreatingBackupTxt);
         ProgressDialog.Update(1, TableBackup."Table ID");
-        ProgressDialog.Update(2, TableBackup."No. of Records");
         ProgressDialog.Update(3, StatusText);
     end;
 
@@ -153,7 +141,7 @@ codeunit 51003 "Table Backup Mgt."
         WrittenChars: BigInteger;
     begin
         TableBackup."Backup Data".CreateOutStream(OutStream, TextEncoding::UTF8);
-        WrittenChars := WriteRecordsAsJSON(RecordRef, OutStream, ProgressDialog);
+        WrittenChars := WriteRecordsAsJSON(RecordRef, OutStream, ProgressDialog, TableBackup."No. of Records");
 
         TableBackup."Backup Size (KB)" := Round(WrittenChars / 1024, 0.01);
         TableBackup."File Name" := CopyStr(GetBackupFileName(TableBackup), 1, MaxStrLen(TableBackup."File Name"));
@@ -163,21 +151,25 @@ codeunit 51003 "Table Backup Mgt."
     end;
 
     // Writes the JSON array record by record, so neither the whole array nor its text lives in memory.
-    // The output is identical to JsonArray.WriteTo(). Returns the number of characters written.
-    local procedure WriteRecordsAsJSON(var RecordRef: RecordRef; var OutStream: OutStream; var ProgressDialog: Dialog): BigInteger
+    // Write the actual count last so a concurrent change cannot invalidate the header.
+    local procedure WriteRecordsAsJSON(var RecordRef: RecordRef; var OutStream: OutStream; var ProgressDialog: Dialog; var CurrentRecord: Integer): BigInteger
     var
         TempExportField: Record Field temporary;
         JSONObject: JsonObject;
-        CurrentRecord: Integer;
+        Boundary: Text;
         RecordCount: Integer;
         WrittenChars: BigInteger;
         RecordJSONText: Text;
     begin
         CollectTableFields(RecordRef.Number(), TempExportField);
         RecordCount := RecordRef.Count();
+        if GuiAllowed() then
+            ProgressDialog.Update(2, RecordCount);
 
-        OutStream.WriteText('[');
-        WrittenChars := 1;
+        CurrentRecord := 0;
+        Boundary := '{"formatVersion":2,"tableId":' + Format(RecordRef.Number(), 0, 9) + ',"records":[';
+        OutStream.WriteText(Boundary);
+        WrittenChars := StrLen(Boundary);
 
         if RecordRef.FindSet() then
             repeat
@@ -194,8 +186,9 @@ codeunit 51003 "Table Backup Mgt."
                 WrittenChars += StrLen(RecordJSONText);
             until RecordRef.Next() = 0;
 
-        OutStream.WriteText(']');
-        exit(WrittenChars + 1);
+        Boundary := '],"recordCount":' + Format(CurrentRecord, 0, 9) + '}';
+        OutStream.WriteText(Boundary);
+        exit(WrittenChars + StrLen(Boundary));
     end;
 
     // Loads the field metadata once per table instead of re-querying the Field system table for every data record.
@@ -335,23 +328,22 @@ codeunit 51003 "Table Backup Mgt."
         InsertedCount: Integer;
         FailedCount: Integer;
         JSONArray: JsonArray;
-        JSONText: Text;
+        Root: JsonToken;
+        Legacy: Boolean;
         ProgressDialog: Dialog;
         RestoringTxt: Label 'Restoring records...\\Processed: #1######\\Inserted: #2######\\Failed: #3######', Comment = '#1 = Processed count, #2 = Inserted count, #3 = Failed count';
         NoRecordsInBackupErr: Label 'No records found in backup data.';
     begin
         TableBackup.CalcFields("Backup Data", "Table Name");
         TableBackup."Backup Data".CreateInStream(InStream, TextEncoding::UTF8);
-        InStream.ReadText(JSONText);
-
-        if not JSONArray.ReadFrom(JSONText) then
-            Error(InvalidJSONErr);
+        Legacy := ReadBackup(InStream, TableBackup."Table ID", JSONArray, Root);
 
         if JSONArray.Count() = 0 then
             Error(NoRecordsInBackupErr);
 
-        RecordRef.Open(TableBackup."Table ID");
         CollectTableFields(TableBackup."Table ID", TempRestoreField);
+        CheckRows(TableBackup."Table ID", JSONArray, Legacy, true, TempRestoreField);
+        RecordRef.Open(TableBackup."Table ID");
 
         if GuiAllowed() then
             InitializeProgressDialog(ProgressDialog, RestoringTxt);
@@ -459,8 +451,10 @@ codeunit 51003 "Table Backup Mgt."
             exit;
 
         FieldValue := JSONToken.AsValue().AsText();
+        // Init keeps the primary key. Explicitly assign empty text and code components.
         if FieldValue = '' then
-            exit;
+            if not (Field.Type in [Field.Type::Text, Field.Type::Code]) then
+                exit;
 
         // A failed FieldRef.Value() call for an unsupported type can corrupt the whole record buffer,
         // so such values are never attempted at all.
@@ -514,7 +508,7 @@ codeunit 51003 "Table Backup Mgt."
     // (Format 9). The plain Evaluate is a fallback for backups created before invariant serialization existed.
     local procedure AssignIntegerValue(var FieldRef: FieldRef; FieldValue: Text)
     var
-        IntegerValue: Integer;
+        IntegerValue: BigInteger;
     begin
         if not Evaluate(IntegerValue, FieldValue, 9) then
             if not Evaluate(IntegerValue, FieldValue) then
@@ -769,14 +763,27 @@ codeunit 51003 "Table Backup Mgt."
 
     procedure ImportBackupFromFile(TableID: Integer): Integer
     var
-        TableBackup: Record "Table Backup";
         InStream: InStream;
-        OutStream: OutStream;
         FileName: Text;
-        JSONText: Text;
     begin
         if not UploadIntoStream(ImportBackupTxt, '', FileFilterTxt, FileName, InStream) then
             exit(0);
+        exit(ImportBackupStream(TableID, FileName, InStream));
+    end;
+
+    // Internal so the test app can bypass the upload dialog.
+    internal procedure ImportBackupStream(TableID: Integer; FileName: Text; var Input: InStream): Integer
+    var
+        TableBackup: Record "Table Backup";
+        TempFields: Record Field temporary;
+        OutStream: OutStream;
+        Root: JsonToken;
+        Rows: JsonArray;
+        Legacy: Boolean;
+    begin
+        Legacy := ReadBackup(Input, TableID, Rows, Root);
+        CollectTableFields(TableID, TempFields);
+        CheckRows(TableID, Rows, Legacy, false, TempFields);
 
         TableBackup.Init();
         TableBackup."Table ID" := TableID;
@@ -786,27 +793,238 @@ codeunit 51003 "Table Backup Mgt."
         TableBackup."File Name" := CopyStr(FileName, 1, MaxStrLen(TableBackup."File Name"));
         TableBackup.Insert(true);
 
-        // Read and store the JSON
-        InStream.ReadText(JSONText);
         TableBackup."Backup Data".CreateOutStream(OutStream, TextEncoding::UTF8);
-        OutStream.WriteText(JSONText);
-        TableBackup."Backup Size (KB)" := Round(StrLen(JSONText) / 1024, 0.01);
-
-        // Count records in JSON
-        TableBackup."No. of Records" := CountRecordsInJSON(JSONText);
+        Root.WriteTo(OutStream);
+        TableBackup."Backup Size (KB)" := Round(TableBackup."Backup Data".Length() / 1024, 0.01);
+        TableBackup."No. of Records" := Rows.Count();
         TableBackup.Modify(true);
 
         Message(ImportSuccessMsg, TableBackup."No. of Records", FileName);
         exit(TableBackup."Entry No.");
     end;
 
-    local procedure CountRecordsInJSON(JSONText: Text): Integer
+    local procedure ReadBackup(var Input: InStream; TableID: Integer; var Rows: JsonArray; var Root: JsonToken): Boolean
     var
-        JSONArray: JsonArray;
     begin
-        if JSONArray.ReadFrom(JSONText) then
-            exit(JSONArray.Count());
-        exit(0);
+        if not Root.ReadFrom(Input) then
+            Error(InvalidJSONErr);
+        if Root.IsArray() then begin
+            Rows := Root.AsArray();
+            exit(true);
+        end;
+        if not Root.IsObject() then
+            Error(InvalidJSONErr);
+        ReadVersionedRows(Root.AsObject(), TableID, Rows);
+        exit(false);
+    end;
+
+    local procedure ReadVersionedRows(Header: JsonObject; TableID: Integer; var Rows: JsonArray)
+    var
+        Value: JsonToken;
+        VersionErr: Label 'Unsupported or missing backup format version. Expected version 2.';
+        TableErr: Label 'The backup does not match the selected table %1.', Comment = '%1 = Target table ID';
+        CountErr: Label 'The backup record count is missing or does not match the data.';
+    begin
+        if not MatchesNumber(Header, 'formatVersion', 2) then
+            Error(VersionErr);
+        if not MatchesNumber(Header, 'tableId', TableID) then
+            Error(TableErr);
+        if not Header.Get('records', Value) then
+            Error(InvalidJSONErr);
+        if not Value.IsArray() then
+            Error(InvalidJSONErr);
+        Rows := Value.AsArray();
+        if not MatchesNumber(Header, 'recordCount', Rows.Count()) then
+            Error(CountErr);
+    end;
+
+    local procedure MatchesNumber(Header: JsonObject; PropertyName: Text; Expected: Integer): Boolean
+    var
+        Value: JsonToken;
+        Serialized: Text;
+    begin
+        if not Header.Get(PropertyName, Value) then
+            exit(false);
+        Value.WriteTo(Serialized);
+        exit(Serialized = Format(Expected, 0, 9));
+    end;
+
+    // Check the entire document before calling Insert(true). Legacy conversion errors
+    // retain the original per-record behavior. Structural errors always stop the run.
+    local procedure CheckRows(TableID: Integer; Rows: JsonArray; Legacy: Boolean; ForRestore: Boolean; var TempFields: Record Field temporary)
+    var
+        Buffer: RecordRef;
+        PrimaryKey: KeyRef;
+        Item: JsonToken;
+        Row: JsonObject;
+        FieldNumbers: Dictionary of [Text, Integer];
+        RowNo: Integer;
+        DecimalChoice: Integer;
+        RowErr: Label 'Record %1 must be a JSON object.', Comment = '%1 = Record number';
+    begin
+        Buffer.Open(TableID, true);
+        PrimaryKey := Buffer.KeyIndex(1);
+        if TempFields.FindSet() then
+            repeat
+                if IsFieldTypeSupportedForBackup(TempFields.Type) then
+                    FieldNumbers.Add(TempFields.FieldName, TempFields."No.");
+            until TempFields.Next() = 0;
+        foreach Item in Rows do begin
+            RowNo += 1;
+            if not Item.IsObject() then
+                Error(RowErr, RowNo);
+            Row := Item.AsObject();
+            CheckPrimaryKey(PrimaryKey, Row, RowNo);
+            CheckRowFields(Buffer, TempFields, FieldNumbers, Row, RowNo, Legacy, ForRestore, DecimalChoice);
+        end;
+        Buffer.Close();
+    end;
+
+    local procedure CheckRowFields(var Buffer: RecordRef; var TempFields: Record Field temporary; FieldNumbers: Dictionary of [Text, Integer]; Row: JsonObject; RowNo: Integer; Legacy: Boolean; ForRestore: Boolean; var DecimalChoice: Integer)
+    var
+        Name: Text;
+        Number: Integer;
+        Value: JsonToken;
+        UnknownFieldErr: Label 'Record %1 contains field %2, which cannot be restored in the selected table.', Comment = '%1 = Record number, %2 = Field name';
+    begin
+        foreach Name in Row.Keys() do
+            if FieldNumbers.Get(Name, Number) then begin
+                if not TempFields.Get(Buffer.Number(), Number) then
+                    Error(UnknownFieldErr, RowNo, Name);
+                Row.Get(Name, Value);
+                CheckValue(Buffer, TempFields, Row, Value, RowNo, Legacy, ForRestore, DecimalChoice);
+            end else
+                if not Legacy then
+                    Error(UnknownFieldErr, RowNo, Name);
+    end;
+
+    local procedure CheckPrimaryKey(PrimaryKey: KeyRef; Row: JsonObject; RowNo: Integer)
+    var
+        KeyIndex: Integer;
+        KeyName: Text;
+        Value: JsonToken;
+        KeyErr: Label 'Record %1 is missing the primary key field %2.', Comment = '%1 = Record number, %2 = Field name';
+    begin
+        for KeyIndex := 1 to PrimaryKey.FieldCount() do begin
+            KeyName := PrimaryKey.FieldIndex(KeyIndex).Name();
+            if not Row.Get(KeyName, Value) then
+                Error(KeyErr, RowNo, KeyName);
+            if not Value.IsValue() then
+                Error(KeyErr, RowNo, KeyName);
+            if Value.AsValue().IsNull() then
+                Error(KeyErr, RowNo, KeyName);
+        end;
+    end;
+
+    local procedure CheckValue(var Buffer: RecordRef; Field: Record Field; Row: JsonObject; Value: JsonToken; RowNo: Integer; Legacy: Boolean; ForRestore: Boolean; var DecimalChoice: Integer)
+    var
+        Target: FieldRef;
+        Raw: Text;
+        BadFieldErr: Label 'Record %1 contains an invalid value for field %2.', Comment = '%1 = Record number, %2 = Field name';
+    begin
+        Target := Buffer.Field(Field."No.");
+        if not IsValidScalar(Value, Field, Target, Legacy) then
+            Error(BadFieldErr, RowNo, Target.Caption());
+        if Value.AsValue().IsNull() then
+            exit;
+        Raw := Value.AsValue().AsText();
+        if Legacy then begin
+            if ForRestore and (Field.Type = Field.Type::Decimal) then
+                NormalizeLegacyDecimal(Row, Field.FieldName, Raw, DecimalChoice);
+            exit;
+        end;
+        if not TryCheckValue(Buffer, Field, Row) then
+            Error(BadFieldErr, RowNo, Target.Caption());
+    end;
+
+    local procedure IsValidScalar(Value: JsonToken; Field: Record Field; Target: FieldRef; Legacy: Boolean): Boolean
+    var
+        Raw: Text;
+    begin
+        if not Value.IsValue() then
+            exit(false);
+        if Value.AsValue().IsNull() then
+            exit(Legacy);
+        Raw := Value.AsValue().AsText();
+        if Field.Type in [Field.Type::Text, Field.Type::Code] then
+            exit(StrLen(Raw) <= Target.Length());
+        if Legacy then
+            exit(true);
+        if Field.Type = Field.Type::Decimal then
+            exit(IsInvariantDecimal(Raw));
+        exit(true);
+    end;
+
+    local procedure IsInvariantDecimal(Raw: Text): Boolean
+    var
+        Amount: Decimal;
+    begin
+        if Raw.Contains(',') then
+            exit(false);
+        exit(Evaluate(Amount, Raw, 9));
+    end;
+
+    [TryFunction]
+    local procedure TryCheckValue(var Buffer: RecordRef; Field: Record Field; Row: JsonObject)
+    begin
+        SetFieldValueFromJSON(Buffer, Field, Row);
+    end;
+
+    local procedure NormalizeLegacyDecimal(Row: JsonObject; FieldName: Text; Raw: Text; var Choice: Integer)
+    var
+        Parts: List of [Text];
+        Separator: Text;
+        Amount: Decimal;
+    begin
+        Separator := GetSingleSeparator(Raw);
+        if Separator = '' then
+            exit;
+        if not Evaluate(Amount, Raw.Replace(Separator, '.'), 9) then
+            exit;
+
+        Parts := Raw.Split(Separator);
+        if IsAmbiguousDecimal(Parts) then begin
+            ChooseSeparator(Choice, Raw, FieldName);
+            if IsGroupingSeparator(Choice, Separator) then
+                Evaluate(Amount, Raw.Replace(Separator, ''), 9);
+        end;
+        Row.Replace(FieldName, Format(Amount, 0, 9));
+    end;
+
+    local procedure GetSingleSeparator(Raw: Text): Text
+    begin
+        if Raw.Contains('.') and Raw.Contains(',') then
+            exit('');
+        if Raw.Split('.').Count() = 2 then
+            exit('.');
+        if Raw.Split(',').Count() = 2 then
+            exit(',');
+        exit('');
+    end;
+
+    local procedure IsAmbiguousDecimal(Parts: List of [Text]): Boolean
+    var
+        Whole: Text;
+    begin
+        Whole := DelChr(Parts.Get(1), '=', '+-');
+        exit((StrLen(Parts.Get(2)) = 3) and (StrLen(Whole) in [1 .. 3]) and (Whole <> '0'));
+    end;
+
+    local procedure IsGroupingSeparator(Choice: Integer; Separator: Text): Boolean
+    begin
+        exit(((Choice = 2) and (Separator = ',')) or ((Choice = 3) and (Separator = '.')));
+    end;
+
+    local procedure ChooseSeparator(var Choice: Integer; Raw: Text; FieldName: Text)
+    var
+        ChoicesLbl: Label 'Cancel,Point as decimal separator,Comma as decimal separator', Comment = 'Keep exactly three comma-separated items.';
+        QuestionLbl: Label 'The legacy value %1 in field %2 is ambiguous. Which decimal separator was used for this backup?', Comment = '%1 = Decimal value, %2 = Field name';
+        AmbiguousErr: Label 'Restore stopped. Specify the decimal separator for the legacy backup.';
+    begin
+        if (Choice = 0) and GuiAllowed() then
+            Choice := StrMenu(ChoicesLbl, 1, StrSubstNo(QuestionLbl, Raw, FieldName));
+        if Choice < 2 then
+            Error(AmbiguousErr);
     end;
 
     var

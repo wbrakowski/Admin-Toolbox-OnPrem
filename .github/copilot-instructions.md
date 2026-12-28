@@ -231,13 +231,12 @@ Pattern: Use fact boxes and cues to surface critical information without drillin
 
 ## Backup Format (`TableBackupMgt`)
 
-- A backup is a JSON array with one object per record, stored in the Blob field `Backup Data`. All three backup types (JSON Export, Snapshot, Full Backup) use the same JSON; Snapshot only reserves a `Snapshot Table ID`.
+- A new backup is a version 2 JSON object with formatVersion, tableId, records and recordCount, stored in the Blob field `Backup Data`. All three backup types (JSON Export, Snapshot, Full Backup) use the same JSON; Snapshot only reserves a `Snapshot Table ID`.
 - Only field types with a safe text representation are exported (`IsFieldTypeSupportedForBackup`): Integer, BigInteger, Decimal, Boolean, Date, Time, DateTime, GUID, Option/Enum, Text, Code, Duration, DateFormula. Blob, Media, MediaSet, RecordID and other types are skipped on backup and restore.
 - Text and Code are written verbatim. Every other value is written culture-independent with `Format(Value, 0, 9)` (decimal with dot, date as `yyyy-MM-dd`, option and enum as ordinal). A closing date is written as `C` plus the normal date (`C2026-12-31`), because Format 9 drops the closing date flag.
-- Restore parses with `Evaluate(..., 9)` first and falls back to the plain `Evaluate` for backups from before the culture-independent format. Known limitation: a legacy decimal such as `1.234` (meaning 1234 in a German session) is valid Format 9 and is read as 1.234; legacy option captions are not restored.
-- Restore inserts record by record with `Insert(true)`; records that already exist count as failed, the restore carries on and reports a partial result. A value that cannot be converted is a hard error naming the value and the field (no silent skipping); if every record fails the restore errors.
+- ReadBackup accepts version 2 and legacy arrays. CheckRows validates the document before import or insertion. Version 2 rejects unknown fields and conversion failures. Preserve legacy per-record conversion failures, option captions and the explicit decimal separator choice for ambiguous values.
+- Restore uses Insert(true) after validation. Duplicate records count as failed. If every record fails the restore errors.
 - The JSON is written in a streaming way (record by record into the blob, no big JSON object in memory). A backup of a table with unsupported field types (Blob, Media, RecordID) asks for confirmation (`ConfirmUnsupportedFields`).
-- A format marker for legacy backups is deliberately not implemented: old backups carry no marker, so it would not help to tell them apart.
 
 ## Key Files Reference
 
