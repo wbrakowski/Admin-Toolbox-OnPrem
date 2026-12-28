@@ -4,7 +4,15 @@ All notable changes to the Admin Toolbox are documented in this file. The format
 
 ## [Unreleased]
 
+### Fixed
+
+- Keep the deletion progress dialog available after the backup prompt and the warning about unsupported fields, including when cancelling.
+
 ### Added
+
+- Show the record key and reference value in each affected row instead of a repeated field caption.
+- Explain why a field cannot be checked automatically. List unavailable sources separately before adding eligible tables to the deletion list.
+- Analyze incoming references, inspect matching records and add multiple selected source tables to the deletion list after one confirmation. A progress dialog tracks the analysis.
 
 - Preview Deletion shows counts, shared tables, effective delete permissions, backup timestamps and field limitations without changing data.
 - Shared deletion profiles on the Admin Toolbox page with five defaults, generation by area, validation, and version 1 JSON exchange with Record Deletion Tool. Applying a profile only updates the current company selection.

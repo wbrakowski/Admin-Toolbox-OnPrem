@@ -14,6 +14,7 @@ codeunit 51101 "Admin Tool Deletion Test"
         Assert: Codeunit "Library Assert";
         AdminToolMgt: Codeunit "Admin Tool Mgt.";
         ConfirmReply: Boolean;
+        PromptCount: Integer;
 
     [MessageHandler]
     procedure MessageHandler(Message: Text[1024])
@@ -408,6 +409,7 @@ codeunit 51101 "Admin Tool Deletion Test"
         // [WHEN] Backups are created for the flagged table
         UpdateDialog.Open('Deleting #1#######');
         Assert.IsFalse(AdminToolMgt.CreateBackupsBeforeDeletion(RecordDeletion, UpdateDialog, BackupCount), 'Declining the question should cancel the deletion.');
+        UpdateDialog.Close();
 
         // [THEN] No backup was created
         Assert.AreEqual(0, BackupCount, 'No backup should be counted.');
@@ -574,6 +576,50 @@ codeunit 51101 "Admin Tool Deletion Test"
         Assert.ExpectedError('belong to the Admin Toolbox or to the system and cannot be deleted');
         Assert.IsTrue(ErrorText.Contains('Table Backup'), 'The error should list the protected table.');
         Assert.IsFalse(ErrorText.Contains('Admin Tool Test Buffer'), 'The error should not list the deletable table.');
+    end;
+
+    [Test]
+    [HandlerFunctions('BackupPromptHandler,MessageHandler')]
+    procedure BackupPromptAndUnsupportedFieldsKeepDialogOpen()
+    begin
+        CheckPromptSequence(true);
+    end;
+
+    [Test]
+    [HandlerFunctions('BackupPromptHandler')]
+    procedure CancelUnsupportedFieldsRestoresDialog()
+    begin
+        CheckPromptSequence(false);
+    end;
+
+    local procedure CheckPromptSequence(AcceptWarning: Boolean)
+    var
+        Selection: Record "Record Deletion";
+        Progress: Dialog;
+        CountCreated: Integer;
+        ContinueDeletion: Boolean;
+    begin
+        SetupAutoBackup(true, true, Enum::"Backup Type"::"JSON Export");
+        FlagOnlyTestBufferForDeletion(Selection);
+        PromptCount := 0;
+        ConfirmReply := AcceptWarning;
+        Progress.Open('Deleting #1#######');
+        ContinueDeletion := AdminToolMgt.CreateBackupsBeforeDeletion(Selection, Progress, CountCreated);
+        Progress.Update(1, '1');
+        Progress.Close();
+        Assert.AreEqual(2, PromptCount, 'Expected backup and unsupported field confirmations.');
+        Assert.AreEqual(AcceptWarning, ContinueDeletion, 'Unexpected deletion decision.');
+        if AcceptWarning then
+            Assert.AreEqual(1, CountCreated, 'Expected a backup.')
+        else
+            Assert.AreEqual(0, CountCreated, 'Cancellation must prevent backup.');
+    end;
+
+    [ConfirmHandler]
+    procedure BackupPromptHandler(Question: Text[1024]; var Reply: Boolean)
+    begin
+        PromptCount += 1;
+        Reply := (PromptCount = 1) or ConfirmReply;
     end;
 
     [ConfirmHandler]
