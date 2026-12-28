@@ -157,6 +157,10 @@ Recommendations for production systems: keep **Auto Backup Before Deletion** ena
 
 ## Record deletion
 
+**Preview Deletion** reads every marked table in the current company, including marks hidden by page filters. It does not delete records, run delete triggers, change marks, log deletions or create backups. Select **Refresh Preview** to recount or **Show Blocked Tables** to filter unavailable and protected tables. Totals always cover the entire selection. Blank counts are excluded.
+
+Review shared tables carefully. Deleting their rows affects all companies. Warnings also identify missing or indirect delete permissions, unsupported backup fields and missing or filtered backups. The timestamp describes the latest backup entry only. Check its age and contents before deleting. Counts and permissions are a snapshot. Security filters, concurrent writes, trigger effects and data dependencies can change the outcome. The preview does not verify recovery or predict broken relations.
+
 The record deletion removes all records from the marked tables. Typical uses are cleaning a company of transactional data before go-live or preparing a company for demos, training or tests. The function is based on the [Record Deletion Tool](https://navinsights.net/2020/04/02/record-deletion-tool/).
 
 The **Tables** list shows all tables of the database except system tables and the tables of the Admin Toolbox itself. The columns are Table ID, Table Name, Table Caption, **No. of Table Relation Errors**, **No. of Records** and **Delete Records**. Records are only deleted from tables for which **Delete Records** is selected.

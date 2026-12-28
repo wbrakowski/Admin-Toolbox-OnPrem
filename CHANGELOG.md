@@ -6,6 +6,7 @@ All notable changes to the Admin Toolbox are documented in this file. The format
 
 ### Added
 
+- Preview Deletion shows counts, shared tables, effective delete permissions, backup timestamps and field limitations without changing data.
 - Shared deletion profiles on the Admin Toolbox page with five defaults, generation by area, validation, and version 1 JSON exchange with Record Deletion Tool. Applying a profile only updates the current company selection.
 
 ### Changed

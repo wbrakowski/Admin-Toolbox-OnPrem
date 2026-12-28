@@ -455,7 +455,7 @@ codeunit 51000 "Admin Tool Mgt."
             exit(true);
 
         exit(TableID in [
-            Database::"Admin Toolbox Setup", Database::"Audit Log Entry", Database::"Field Change History", Database::"Deletion Profile", Database::"Deletion Profile Line",
+            Database::"Admin Toolbox Setup", Database::"Audit Log Entry", Database::"Field Change History", Database::"Deletion Profile", Database::"Deletion Profile Line", Database::"Deletion Preview Buffer",
             Database::"Record Anonymization Field", Database::"Record Deletion", Database::"Record Deletion Rel. Error", Database::"Table Backup"]);
     end;
 
