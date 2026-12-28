@@ -45,3 +45,6 @@ $RECYCLE.BIN/
 
 # Windows shortcuts
 *.lnk
+
+# Local BC Code Intelligence sessions and reports
+/.bc-workflows/
