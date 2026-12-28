@@ -4,6 +4,10 @@ All notable changes to the Admin Toolbox are documented in this file. The format
 
 ## [Unreleased]
 
+### Added
+
+- Shared deletion profiles on the Admin Toolbox page with five defaults, generation by area, validation, and version 1 JSON exchange with Record Deletion Tool. Applying a profile only updates the current company selection.
+
 ### Changed
 
 - The upgrade migrates Anonymization Method 0 (Replacement Text) to 4 in each company. Zero is now empty. Other numbers and field defaults are unchanged. Recompile dependent extensions and update numeric mappings before deployment. Use a data upgrade for existing installations.
