@@ -72,7 +72,7 @@ The Admin Toolbox can modify and delete large amounts of data. Observe the follo
 A compiled app is available in the root folder of the repository (`Waldemar Brakowski_Admin-Toolbox_<version>.app`).
 
 ```powershell
-Publish-NAVApp -ServerInstance <ServerInstance> -Path "<path>\Waldemar Brakowski_Admin-Toolbox_29.1.0.0.app" -SkipVerification
+Publish-NAVApp -ServerInstance <ServerInstance> -Path "<path>\Waldemar Brakowski_Admin-Toolbox_29.2.0.0.app" -SkipVerification
 Sync-NAVApp -ServerInstance <ServerInstance> -Name "Admin-Toolbox"
 Install-NAVApp -ServerInstance <ServerInstance> -Name "Admin-Toolbox"
 ```
@@ -231,7 +231,7 @@ The anonymization replaces personal data in a test database that was restored fr
 
    ![Record Anonymization Fields after Suggest Fields](images/anonymization-fields.png)
 
-2. **Anonymize Records** replaces the values of all flagged fields in all records of their tables, after a confirmation. The run is committed per table, so an error in a later table keeps the tables that are already done.
+2. **Anonymize Records** replaces the values of all flagged fields in all records of their tables, after a confirmation. All selected tables and their log entries share the transaction of the caller for this company. If the run fails before commit, the changes roll back. Correct the cause and restart the entire run. No resume token or secret is stored. Schedule large runs during a quiet period because locks and transaction log usage can grow until completion. This does not undo earlier successful runs or repair partial runs from older releases.
 
    ![Anonymization actions](images/anonymization-actions.png)
 
@@ -507,3 +507,7 @@ The Admin Toolbox combines contributions from the Business Central community:
 The project is released under the MIT License. See the [LICENSE](LICENSE) file.
 
 Repository: [https://github.com/wbrakowski/Admin-Toolbox-OnPrem](https://github.com/wbrakowski/Admin-Toolbox-OnPrem)
+
+## Upgrading to 29.2.0.0
+
+The upgrade migrates Anonymization Method 0 (Replacement Text) to 4 in each company. Zero is now empty. Other numbers and field defaults are unchanged. Recompile dependent extensions and update numeric mappings before deployment. Use a data upgrade for existing installations.

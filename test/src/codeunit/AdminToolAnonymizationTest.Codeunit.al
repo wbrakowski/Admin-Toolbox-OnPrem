@@ -13,6 +13,67 @@ codeunit 51107 "Admin Tool Anonymization Test"
         RecordAnonymizationMgt: Codeunit "Record Anonymization Mgt.";
 
     [Test]
+    procedure EmptyMethodKeepsLegacyReplacement()
+    var
+        RecordAnonymizationField: Record "Record Anonymization Field";
+        TestBuffer: Record "Admin Tool Test Buffer";
+    begin
+        // [GIVEN] A valid field with an explicitly cleared method
+        PrepareTestBufferRun();
+        RecordAnonymizationField.Init();
+        RecordAnonymizationField.Validate("Table ID", Database::"Admin Tool Test Buffer");
+        RecordAnonymizationField.Validate("Field No.", TestBuffer.FieldNo(Description));
+        RecordAnonymizationField.Validate(Method, RecordAnonymizationField.Method::" ");
+        Assert.AreEqual(4, RecordAnonymizationField.Method.AsInteger(), 'Validation should restore Replacement Text.');
+
+        // [WHEN] A legacy caller bypasses method validation
+        InsertTestBufferRecord('A001', 'Original');
+        FlagTestBufferField(TestBuffer.FieldNo(Description), Enum::"Anonymization Method"::" ");
+        FilterToTestBuffer(RecordAnonymizationField);
+        RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField);
+
+        // [THEN] The result still uses Replacement Text
+        Assert.IsTrue(TestBuffer.Get('A001'), 'Expected test record.');
+        Assert.IsTrue(TestBuffer.Description.StartsWith('ANON-'), 'Expected replacement prefix.');
+        CleanUpTestBufferRun();
+    end;
+
+    [Test]
+    procedure UpgradeMethodPreservesOtherValuesAndDefaults()
+    var
+        TempSelection: Record "Record Anonymization Field" temporary;
+        DataUpgrade: Codeunit "Admin Tool Upgrade";
+        Ordinal: Integer;
+    begin
+        Assert.IsTrue(DataUpgrade.NeedsMigration(Version.Create(29, 1, 0, 0)), 'Expected legacy upgrade.');
+        Assert.IsFalse(DataUpgrade.NeedsMigration(Version.Create(29, 2, 0, 0)), 'Do not migrate new empty values.');
+
+        // [GIVEN] One row per historical value and one using the new default
+        for Ordinal := 0 to 4 do begin
+            TempSelection.Init();
+            Assert.AreEqual(4, TempSelection.Method.AsInteger(), 'Expected Replacement Text before upgrade.');
+            TempSelection."Field No." := Ordinal + 1;
+            if Ordinal < 4 then
+                TempSelection.Method := Enum::"Anonymization Method".FromInteger(Ordinal);
+            TempSelection.Insert(false);
+        end;
+
+        // [WHEN] The company migration runs twice
+        DataUpgrade.MigrateMethod(TempSelection);
+        DataUpgrade.MigrateMethod(TempSelection);
+
+        // [THEN] Only the old zero changes, matching the default for new records
+        Assert.AreEqual(5, TempSelection.Count(), 'Unexpected row count.');
+        for Ordinal := 0 to 4 do begin
+            Assert.IsTrue(TempSelection.Get(0, Ordinal + 1), 'Missing row.');
+            if Ordinal = 0 then
+                Assert.AreEqual(4, TempSelection.Method.AsInteger(), 'Legacy value was not migrated.')
+            else
+                Assert.AreEqual(Ordinal, TempSelection.Method.AsInteger(), 'Unexpected value after upgrade.');
+        end;
+    end;
+
+    [Test]
     procedure SameTextGetsSameReplacementAndDifferentTextGetsDifferentReplacement()
     var
         TestBuffer: Record "Admin Tool Test Buffer";
@@ -29,7 +90,7 @@ codeunit 51107 "Admin Tool Anonymization Test"
         FilterToTestBuffer(RecordAnonymizationField);
 
         // [WHEN] The anonymization runs
-        RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField, false);
+        RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField);
 
         // [THEN] Equal originals get the same replacement, different originals get different ones, nothing keeps the original
         Assert.IsTrue(TestBuffer.Get('A001'), 'Record A001 should exist.');
@@ -55,7 +116,7 @@ codeunit 51107 "Admin Tool Anonymization Test"
         InsertTestBufferRecord('B001', 'Adatum Corporation');
         FlagTestBufferField(TestBuffer.FieldNo(Description), Enum::"Anonymization Method"::"Replacement Text");
         FilterToTestBuffer(RecordAnonymizationField);
-        RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField, false);
+        RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField);
         Assert.IsTrue(TestBuffer.Get('B001'), 'Record B001 should exist.');
         FirstRunDescription := TestBuffer.Description;
         TestBuffer.Description := 'Adatum Corporation';
@@ -63,7 +124,7 @@ codeunit 51107 "Admin Tool Anonymization Test"
 
         // [WHEN] The anonymization runs again
         FilterToTestBuffer(RecordAnonymizationField);
-        RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField, false);
+        RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField);
 
         // [THEN] The replacement differs, because every run uses a new secret salt
         Assert.IsTrue(TestBuffer.Get('B001'), 'Record B001 should exist.');
@@ -81,14 +142,14 @@ codeunit 51107 "Admin Tool Anonymization Test"
         // [GIVEN] A record with a value in a Code[10] field, too short for prefix plus hash
         PrepareTestBufferRun();
         InsertTestBufferRecord('C001', '');
-        TestBuffer.Get('C001');
+        Assert.IsTrue(TestBuffer.Get('C001'), 'Test record C001 should exist before modifying it.');
         TestBuffer."Short Code" := 'ABCDEFGHIJ';
         TestBuffer.Modify(false);
         FlagTestBufferField(TestBuffer.FieldNo("Short Code"), Enum::"Anonymization Method"::"Replacement Text");
         FilterToTestBuffer(RecordAnonymizationField);
 
         // [WHEN] The anonymization runs
-        RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField, false);
+        RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField);
 
         // [THEN] The value is replaced and fits into the field
         Assert.IsTrue(TestBuffer.Get('C001'), 'Record C001 should exist.');
@@ -115,7 +176,7 @@ codeunit 51107 "Admin Tool Anonymization Test"
         FilterToTestBuffer(RecordAnonymizationField);
 
         // [WHEN] The anonymization runs
-        RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField, false);
+        RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField);
 
         // [THEN] The fields stay blank and the audit log counts no affected record
         Assert.IsTrue(TestBuffer.Get('D001'), 'Record D001 should exist.');
@@ -137,14 +198,14 @@ codeunit 51107 "Admin Tool Anonymization Test"
         // [GIVEN] A record with an e-mail address
         PrepareTestBufferRun();
         InsertTestBufferRecord('E001', '');
-        TestBuffer.Get('E001');
+        Assert.IsTrue(TestBuffer.Get('E001'), 'Test record E001 should exist before modifying it.');
         TestBuffer."E-Mail" := 'john.doe@contoso.com';
         TestBuffer.Modify(false);
         FlagTestBufferField(TestBuffer.FieldNo("E-Mail"), Enum::"Anonymization Method"::"E-Mail");
         FilterToTestBuffer(RecordAnonymizationField);
 
         // [WHEN] The anonymization runs
-        RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField, false);
+        RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField);
 
         // [THEN] The address points to the reserved example.com domain
         Assert.IsTrue(TestBuffer.Get('E001'), 'Record E001 should exist.');
@@ -165,14 +226,14 @@ codeunit 51107 "Admin Tool Anonymization Test"
         // [GIVEN] A record with a phone number containing spaces and a plus sign
         PrepareTestBufferRun();
         InsertTestBufferRecord('F001', '');
-        TestBuffer.Get('F001');
+        Assert.IsTrue(TestBuffer.Get('F001'), 'Test record F001 should exist before modifying it.');
         TestBuffer."Phone No." := '+49 30 1234567';
         TestBuffer.Modify(false);
         FlagTestBufferField(TestBuffer.FieldNo("Phone No."), Enum::"Anonymization Method"::Digits);
         FilterToTestBuffer(RecordAnonymizationField);
 
         // [WHEN] The anonymization runs
-        RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField, false);
+        RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField);
 
         // [THEN] The replacement has the same length and consists of digits only
         Assert.IsTrue(TestBuffer.Get('F001'), 'Record F001 should exist.');
@@ -197,7 +258,7 @@ codeunit 51107 "Admin Tool Anonymization Test"
         FilterToTestBuffer(RecordAnonymizationField);
 
         // [WHEN] The anonymization runs
-        RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField, false);
+        RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField);
 
         // [THEN] The description is blank
         Assert.IsTrue(TestBuffer.Get('G001'), 'Record G001 should exist.');
@@ -275,7 +336,7 @@ codeunit 51107 "Admin Tool Anonymization Test"
         // [WHEN] The anonymization runs for that row
         RecordAnonymizationField.Reset();
         RecordAnonymizationField.SetRange("Table ID", Database::"Table Backup");
-        asserterror RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField, false);
+        asserterror RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField);
 
         // [THEN] The run is rejected before anything is changed
         Assert.ExpectedError('belongs to the Admin Toolbox or to the system');
@@ -301,7 +362,7 @@ codeunit 51107 "Admin Tool Anonymization Test"
         FilterToTestBuffer(RecordAnonymizationField);
 
         // [WHEN] The anonymization runs
-        RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField, false);
+        RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField);
 
         // [THEN] One completed Bulk Modify audit log entry with the number of changed records exists
         FindAnonymizationAuditLogEntry(AuditLogEntry);
@@ -347,6 +408,57 @@ codeunit 51107 "Admin Tool Anonymization Test"
     begin
         // [WHEN/THEN] The field list of the anonymization is protected like the other Admin Toolbox tables
         Assert.IsTrue(AdminToolMgt.IsTableProtected(Database::"Record Anonymization Field"), 'Record Anonymization Field should be protected.');
+    end;
+
+    [Test]
+    procedure SuccessfulRunUsesOneReplacementAcrossTables()
+    var
+        TestBuffer: Record "Admin Tool Test Buffer";
+        Target: Record "Admin Tool Test PK Target";
+        RecordAnonymizationField: Record "Record Anonymization Field";
+    begin
+        PrepareTwoTables(RecordAnonymizationField);
+        RecordAnonymizationMgt.PerformAnonymization(RecordAnonymizationField);
+        Assert.IsTrue(TestBuffer.Get('ATOMIC1'), 'Missing first test record.');
+        Assert.IsTrue(Target.Get('ATOMIC2'), 'Missing second test record.');
+        Assert.IsTrue(TestBuffer.Description.StartsWith('ANON-'), 'Original text must be replaced.');
+        Assert.AreEqual(TestBuffer.Description, Target.Description, 'Both tables must use the same replacement.');
+        CleanUpTarget();
+        CleanUpTestBufferRun();
+    end;
+
+    local procedure PrepareTwoTables(var RecordAnonymizationField: Record "Record Anonymization Field")
+    var
+        TestBuffer: Record "Admin Tool Test Buffer";
+        Target: Record "Admin Tool Test PK Target";
+    begin
+        PrepareTestBufferRun();
+        CleanUpTarget();
+        InsertTestBufferRecord('ATOMIC1', 'Original');
+        FlagTestBufferField(TestBuffer.FieldNo(Description), Enum::"Anonymization Method"::"Replacement Text");
+        Target."Code & No. (Key)" := 'ATOMIC2';
+        Target.Description := 'Original';
+        Target.Insert(false);
+        RecordAnonymizationField.Validate("Table ID", Database::"Admin Tool Test PK Target");
+        RecordAnonymizationField.Method := Enum::"Anonymization Method"::"Replacement Text";
+        RecordAnonymizationField.Validate("Field No.", Target.FieldNo(Description));
+        RecordAnonymizationField.Anonymize := true;
+        RecordAnonymizationField.Insert(true);
+        RecordAnonymizationField.SetFilter("Table ID", '%1|%2', Database::"Admin Tool Test Buffer", Database::"Admin Tool Test PK Target");
+        RecordAnonymizationField.SetRange(Anonymize, true);
+        Assert.RecordCount(RecordAnonymizationField, 2);
+    end;
+
+    local procedure CleanUpTarget()
+    var
+        Target: Record "Admin Tool Test PK Target";
+        RecordAnonymizationField: Record "Record Anonymization Field";
+    begin
+        Target.SetRange("Code & No. (Key)", 'ATOMIC2');
+        Target.DeleteAll(false);
+        RecordAnonymizationField.SetRange("Table ID", Database::"Admin Tool Test PK Target");
+        RecordAnonymizationField.SetRange("Field No.", Target.FieldNo(Description));
+        RecordAnonymizationField.DeleteAll(false);
     end;
 
     local procedure PrepareTestBufferRun()
