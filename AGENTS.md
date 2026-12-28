@@ -10,6 +10,12 @@ Keep detailed build commands and test conventions there as the single source of 
 - Start from an up-to-date main on a feature or fix branch. Preserve unrelated local changes.
 - Before changing AL code, build and run the full suite on the unchanged revision. Record the revision and any existing failures.
 
+## Cross-project reuse
+
+- Before changing shared behavior in Record-Deletion-Tool (Cloud) or Admin-Toolbox-OnPrem (OnPrem), read the sibling project's instructions and compare its implementation, tests and work in progress. Check deletion, table suggestions, relation checks, backup and restore, and anonymization as applicable. If the sibling is unavailable, report the gap.
+- Reuse compatible code and regression tests. If the same work is underway, coordinate one implementation and port it once verified. Keep both apps independently installable. Respect target APIs, namespaces, object IDs, permissions, production safeguards and logging. Keep OnPrem-only dependencies out of Cloud.
+- Verify each changed app separately. Report what was reused, intentional differences and any pending transfer. Follow the linked post-change checklist. Ask before editing the sibling unless the user already authorized both projects.
+
 ## Local test environment
 
 - Read target, application, platform and runtime from app/app.json and check test/app.json for compatibility. Use the dedicated local Docker container specified in the linked instructions.
