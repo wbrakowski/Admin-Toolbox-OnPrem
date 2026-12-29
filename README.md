@@ -4,6 +4,14 @@ The Admin Toolbox is an extension for Microsoft Dynamics 365 Business Central On
 
 The extension combines several community tools in one app and adds a backup system, an audit log and a dashboard around them. See [CHANGELOG.md](CHANGELOG.md) for the release history.
 
+## What's new in Deletion Preview
+
+Preparing a second company for go-live? Save your table selection as a **Deletion Profile**, apply it in the next company and use **Preview Deletion** to check record counts and dependencies before you delete anything.
+
+[See the step-by-step walkthrough with screenshots](https://wbrakowski.github.io/2026/12/29/record-deletion-tool-admin-toolbox-preview-deletion/)
+
+[![Deletion Preview in CRONUS showing 16 selected tables and 375 visible records](https://wbrakowski.github.io/wp-content/uploads/2026/12/rdt-preview-wide.png)](https://wbrakowski.github.io/2026/12/29/record-deletion-tool-admin-toolbox-preview-deletion/)
+
 ## Contents
 
 1. [Features](#features)
@@ -32,7 +40,7 @@ The extension combines several community tools in one app and adds a backup syst
 
 | Area | Description | Origin |
 |---|---|---|
-| Record deletion | Delete the records of many tables at once, with suggestions for transactional tables | [Record Deletion Tool](https://navinsights.net/2020/04/02/record-deletion-tool/) by Waldemar Brakowski, based on the NAV tool by Olof Simren |
+| Record deletion | Delete the records of many tables at once, with suggestions for transactional tables | [Record Deletion Tool](https://wbrakowski.github.io/2020/04/02/record-deletion-tool/) by Waldemar Brakowski, based on the NAV tool by Olof Simren |
 | Table relation check | Find records that refer to related records that do not exist | Waldemar Brakowski |
 | Record anonymization | Replace names, addresses, e-mail addresses, phone numbers and bank data in a test database with consistent anonymous values | Waldemar Brakowski |
 | Table Editor | Modify, rename, create or delete records in any table | Yuri Mishin |
@@ -161,7 +169,7 @@ Recommendations for production systems: keep **Auto Backup Before Deletion** ena
 
 Review shared tables carefully. Deleting their rows affects all companies. Warnings also identify missing or indirect delete permissions, unsupported backup fields and missing or filtered backups. The timestamp describes the latest backup entry only. Check its age and contents before deleting. Counts and permissions are a snapshot. Security filters, concurrent writes, trigger effects and data dependencies can change the outcome. The preview does not verify recovery or predict broken relations.
 
-The record deletion removes all records from the marked tables. Typical uses are cleaning a company of transactional data before go-live or preparing a company for demos, training or tests. The function is based on the [Record Deletion Tool](https://navinsights.net/2020/04/02/record-deletion-tool/).
+The record deletion removes all records from the marked tables. Typical uses are cleaning a company of transactional data before go-live or preparing a company for demos, training or tests. The function is based on the [Record Deletion Tool](https://wbrakowski.github.io/2020/04/02/record-deletion-tool/).
 
 The **Tables** list shows all tables of the database except system tables and the tables of the Admin Toolbox itself. The columns are Table ID, Table Name, Table Caption, **No. of Table Relation Errors**, **No. of Records** and **Delete Records**. Records are only deleted from tables for which **Delete Records** is selected.
 
